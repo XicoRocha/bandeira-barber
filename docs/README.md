@@ -17,14 +17,14 @@ O relatório de cada entrega fica em [`relatorio/`](relatorio/).
 | 10 | Metodologia | E4 | 29 nov 2026 | 1.4 | Relatório |
 | 11 | Registo de riscos v1 | E4 | 29 nov 2026 | 3.5 | Relatório |
 | 12 | Documento de enquadramento v1 | E4 | 29 nov 2026 | Cap. 1, 2.1–2.3, Anexo A | `relatorio/E4-enquadramento-v1.pdf` |
-| 13 | Stakeholders e personas | E5 | 6 dez 2026 | 2.4 | — |
-| 14 | Product Vision | E5 | 6 dez 2026 | 2.4 | — |
-| 15 | Product Backlog (épicos) | E5 | 6 dez 2026 | 2.5 | — |
-| 16 | User Stories com critérios de aceitação | E5 | 6 dez 2026 | 2.5 | — |
-| 17 | Requisitos funcionais | E6 | 13 dez 2026 | 2.6 | — |
-| 18 | Requisitos não funcionais | E6 | 13 dez 2026 | 2.7 | — |
-| 19 | Casos de uso (diagrama e especificação) | E6 | 13 dez 2026 | 2.8 | — |
-| 20 | Definition of Ready e Definition of Done | E6 | 13 dez 2026 | 1.4, Anexo B | — |
+| 13 | Stakeholders e personas | E5 | 13 dez 2026* | 2.4 | [`entregas/doc13-stakeholders-personas.md`](entregas/doc13-stakeholders-personas.md) |
+| 14 | Product Vision | E5 | 13 dez 2026* | 2.4 | [`entregas/doc14-product-vision.md`](entregas/doc14-product-vision.md) |
+| 15 | Product Backlog (épicos) | E5 | 13 dez 2026* | 2.5 | [`entregas/doc15-product-backlog-epicos.md`](entregas/doc15-product-backlog-epicos.md) |
+| 16 | User Stories com critérios de aceitação | E5 | 13 dez 2026* | 2.5 | [`entregas/doc16-user-stories.md`](entregas/doc16-user-stories.md) |
+| 17 | Requisitos funcionais | E6 | 13 dez 2026 | 2.6 | [`entregas/doc17-requisitos-funcionais.md`](entregas/doc17-requisitos-funcionais.md) |
+| 18 | Requisitos não funcionais | E6 | 13 dez 2026 | 2.7 | [`entregas/doc18-requisitos-nao-funcionais.md`](entregas/doc18-requisitos-nao-funcionais.md) |
+| 19 | Casos de uso (diagrama e especificação) | E6 | 13 dez 2026 | 2.8, Anexo B | [`entregas/doc19-casos-de-uso.md`](entregas/doc19-casos-de-uso.md) |
+| 20 | Definition of Ready e Definition of Done | E6 | 13 dez 2026 | 1.4 | [`entregas/doc20-dor-dod.md`](entregas/doc20-dor-dod.md) |
 | 21 | Modelo de domínio, arquitetura e tecnologias | E7 | 20 dez 2026 | 3.1–3.3, 4.1 | — |
 | 22 | Wireframes ou protótipo | E7 | 20 dez 2026 | 4.3 | Protótipo v0 revisto (ver [`prototipo/`](prototipo/README.md)) |
 | 23 | Plano e casos de teste | E7 | 20 dez 2026 | 4.4 | — |
@@ -34,4 +34,6 @@ O relatório de cada entrega fica em [`relatorio/`](relatorio/).
 | 27 | Roadmap e Sprint Backlog | E8 | 3 jan 2027 | 5 | — |
 | 28 | Documento de Planeamento consolidado | E8 | 3 jan 2027 | Todo o relatório | `relatorio/` |
 
-O registo da execução da pesquisa está em [`pesquisa/registo-pesquisa.csv`](pesquisa/registo-pesquisa.csv).
+\* A entrega E5 (prazo inicial: 6 de dezembro de 2026) foi entregue com a E6, a 13 de dezembro, por acordo com o orientador. O relatório das duas entregas é `relatorio/E5E6-especificacao.pdf`.
+
+O registo da execução da pesquisa está em [`pesquisa/registo-pesquisa.csv`](pesquisa/registo-pesquisa.csv). As conversas com o proprietário, o barbeiro e os clientes, usadas nos documentos 13 a 15, estão em [`entrevistas/`](entrevistas/README.md).
