@@ -1,0 +1,54 @@
+digraph UC {
+  rankdir=LR; newrank=true; splines=true; nodesep=0.25; ranksep=0.9;
+  graph [fontname="Helvetica", fontsize=12];
+  node  [fontname="Helvetica", fontsize=11];
+  edge  [arrowhead=none, color="#333333", fontname="Helvetica"];
+
+  node [shape=none, image="actor.png", labelloc=b, imagepos=tc, height=1.4, width=0.9];
+  Cliente [label="Cliente"];
+  Barbeiro [label="Barbeiro"];
+  Proprietario [label="Proprietário"];
+  Temporizador [label="Temporizador"];
+  Mensagens [label="Fornecedor de\nmensagens"];
+
+  subgraph cluster_sistema {
+    label="Aplicação Bandeira Barber"; labeljust=l; style=rounded; color="#555555"; penwidth=1.4;
+    node [shape=ellipse, image="", style=filled, fillcolor="#F2F5FB", color="#4A5A80", height=0.45, width=2.6, fixedsize=false];
+    UC01 [label="UC01 Consultar serviços\ne horas livres"];
+    UC02 [label="UC02 Marcar online"];
+    UC03 [label="UC03 Cancelar marcação"];
+    UC04 [label="UC04 Reagendar marcação"];
+    UC17 [label="UC17 Entrar em lista de espera"];
+    UC05 [label="UC05 Enviar confirmação\ne lembretes"];
+    UC00 [label="UC00 Iniciar sessão"];
+    UC07 [label="UC07 Consultar agenda do dia"];
+    UC08 [label="UC08 Registar marcação\n(telefone, balcão, sem marcação)"];
+    UC09 [label="UC09 Registar estado\n(concluída, falta, atraso)"];
+    UC15 [label="UC15 Consultar histórico\ndo cliente"];
+    UC06 [label="UC06 Configurar mensagens"];
+    UC10 [label="UC10 Gerir serviços"];
+    UC11 [label="UC11 Gerir horários,\nfolgas e bloqueios"];
+    UC12 [label="UC12 Gerir contas de barbeiro"];
+    UC13 [label="UC13 Personalizar a página"];
+    UC14 [label="UC14 Consultar indicadores"];
+    UC16 [label="UC16 Apagar dados de cliente"];
+  }
+
+  Cliente -> {UC02 UC04 UC03 UC17};
+  Barbeiro -> {UC07 UC08 UC09 UC15};
+  Proprietario -> {UC06 UC10 UC11 UC12 UC13 UC14 UC16};
+  Proprietario -> Barbeiro [arrowhead=onormal, arrowsize=1.4, constraint=false, label=" generalização", fontsize=9];
+
+  UC05 -> Temporizador;
+  UC05 -> Mensagens;
+
+  edge [style=dashed, arrowhead=vee, fontsize=9, color="#555555"];
+  UC02 -> UC01 [label="«include»"];
+  UC04 -> UC01 [label="«include»"];
+  UC02 -> UC05 [label="«include»"];
+  UC08 -> UC05 [label="«include»"];
+  UC07 -> UC00 [label="«include»"];
+
+  {rank=same; Cliente;}
+  {rank=same; Barbeiro; Proprietario;}
+}
