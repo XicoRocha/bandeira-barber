@@ -60,4 +60,4 @@ Esta visão muda a ênfase do enquadramento (capítulo 1 e secção 2.3), que ai
 
 ## 7. Validação com o Product Owner
 
-[A preencher: data, meio e o que o proprietário confirmou ou alterou na declaração de visão e nas metas.]
+A declaração de visão e as metas ainda não foram apresentadas ao proprietário. São validadas com ele na estimativa e priorização (documento 24, entrega E8). A meta de ocupação (perto de 80 %) é do próprio proprietário (P1).
