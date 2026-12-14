@@ -10,6 +10,10 @@ Esta pasta guarda o registo das conversas feitas em dezembro de 2026 para o Spri
 
 A conversa de 17 de novembro de 2026 com o proprietário foi presencial e não foi gravada. O resumo foi-lhe enviado por mensagem e ele confirmou-o e corrigiu-o por escrito a 28 de novembro: ver [2026-11-28-P1-mensagens.md](2026-11-28-P1-mensagens.md) e a [captura](capturas/2026-11-28-P1-mensagens.png). É a fonte do custo de 33 € por mês e da citação «o site é sempre igual para todos».
 
+## Respostas de 14/12/2026
+
+A 14 de dezembro de 2026 o proprietário respondeu a três perguntas e enviou os ficheiros de outubro e novembro exportados da BUK: ver [2026-12-14-P1-respostas.md](2026-12-14-P1-respostas.md) e a pasta [buk/](buk/).
+
 ## Participantes
 
 | Código | Papel | Relação com a equipa |

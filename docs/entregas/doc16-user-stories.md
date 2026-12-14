@@ -118,4 +118,4 @@ INVEST: independente, negociável, valiosa, estimável, pequena e testável.
 
 ## Validação com o Product Owner
 
-As prioridades dos épicos foram validadas pelo proprietário a 9/12/2026 (documento 15). As User Stories e as exceções de prioridade (US07, US11, US15, US22, US23 e US26) são apresentadas ao proprietário na estimativa e priorização (documento 24). A sessão foi pedida ao proprietário a 14/12/2026, para antes de janeiro.
+As prioridades dos épicos foram validadas pelo proprietário a 9/12/2026 (documento 15). As User Stories e as exceções de prioridade (US07, US11, US15, US22, US23 e US26) são apresentadas ao proprietário na estimativa e priorização (documento 24). A validação vai ser feita presencialmente, na barbearia, quando os artefactos estiverem prontos e antes do documento 24: um elemento da equipa mostra-os ao proprietário e regista o que ele confirmar ou pedir para mudar.

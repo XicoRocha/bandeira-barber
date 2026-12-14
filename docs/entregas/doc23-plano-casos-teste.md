@@ -65,7 +65,7 @@ Prior.: prioridade do requisito. v0: resultado esperado no protótipo pré-exist
 | CT03 | RF02 (US02, US17) | M | Unitário | **Dado** um bloqueio de B1 das 15:00 às 17:00 e uma folga de B2 no dia de teste, **quando** o cliente pede as horas de «Corte», **então** não aparece nenhuma hora de B2 nem nenhuma de B1 entre as 15:00 e as 17:00. | Passa |
 | CT04 | RF03 (US02) | M | Sistema | **Dado** que B1 está ocupado às 15:00 e B2 está livre, **quando** o cliente escolhe «qualquer barbeiro» e as 15:00, **então** a hora aparece e a marcação fica atribuída a B2. | Passa |
 | CT05 | RF04 (US03) | M | Sistema | **Dada** uma hora livre, **quando** o cliente indica «Rui Teste» e «912 345 678» e confirma, **então** a marcação é criada sem pedir conta nem palavra-passe, e o resumo mostra o serviço, o barbeiro, o dia e a hora. | Passa |
-| CT06 | RF04 (US03), RNF08 | M | Unitário | **Dados** os telemóveis «12345», «812 345 678» e «+44 7700 900123», **quando** o cliente confirma, **então** aparece uma mensagem de erro e a marcação não é criada. (O caso do número estrangeiro depende da decisão do proprietário pedida a 14/12/2026.) | Falha (aceita +44) |
+| CT06 | RF04 (US03), RNF08 | M | Unitário | **Dados** os números «12345», «812 345 678» e «223 456 789» (fixo), **quando** o cliente confirma, **então** aparece uma mensagem de erro e a marcação não é criada. **Dado** «+44 7700 900123», **então** a marcação é criada. | Falha (aceita fixos) |
 | CT07 | RF05 (US04), RNF09 | M | Integração | **Dados** dois pedidos enviados ao mesmo tempo para B1 às 11:00, **quando** chegam ao servidor, **então** só uma marcação é criada, o outro cliente vê o aviso para escolher outra hora e a base de dados tem uma única marcação às 11:00. | Passa |
 
 ### EP2: Cancelar e reagendar

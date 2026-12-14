@@ -40,7 +40,7 @@ O que falta coincide com a lacuna identificada na secção 2.3:
 | RF01 | M | Cumprido | Página inicial e passo 1 da marcação mostram os serviços ativos com nome, duração e preço (Figuras 1 e 2). | `src/app/page.tsx`, `src/app/marcar/` |
 | RF02 | M | Cumprido | Horas livres calculadas pela duração do serviço, pelo horário do barbeiro, por folgas e bloqueios e pelas marcações ativas. | `src/lib/availability.ts` |
 | RF03 | M | Cumprido | Opção «Tanto faz — o primeiro disponível»; atribui ao barbeiro livre com menos marcações nesse dia (Figura 3). | `src/lib/booking.ts` |
-| RF04 | M | Em parte | Marca só com nome e telemóvel, sem conta, e mostra o resumo. Mas aceita números estrangeiros (ex.: +44) e pede um email opcional. A recusa de números não portugueses depende da resposta do proprietário. | `src/lib/booking.ts` (`normalizePhone`) |
+| RF04 | M | Em parte | Marca só com nome e telemóvel, sem conta, e mostra o resumo, e aceita números estrangeiros em formato internacional. Mas também aceita números fixos portugueses (começados por 2), que não recebem SMS. Pede ainda um email opcional. | `src/lib/booking.ts` (`normalizePhone`) |
 | RF05 | M | Cumprido | Restrição na base de dados impede sobreposições mesmo com pedidos ao mesmo tempo; o cliente vê «Esse horário acabou de ser ocupado». | `db/schema.sql` (`no_overlap`), `src/lib/booking.ts` |
 | RF06 | M | Em parte | Cada marcação tem uma ligação pessoal para a consultar e cancelar (Figura 4); falta reagendar. | `src/app/m/[token]/` |
 | RF07 | M | Cumprido | Cancelar pela ligação liberta a hora de imediato e a marcação aparece como cancelada na agenda. | `src/app/m/[token]/actions.ts` |
@@ -123,4 +123,4 @@ O RF30 (Could) fica sem wireframe até à priorização do documento 24.
 
 ## 6. Validação
 
-Os wireframes ainda não foram vistos pelo proprietário. Vão ser apresentados na sessão em que ele valida as User Stories, os requisitos e as metas, antes do documento 24 (E8). A pergunta sobre os números estrangeiros (RF04) foi-lhe enviada a 14/12/2026.
+Os wireframes ainda não foram vistos pelo proprietário. Vão ser mostrados ao proprietário presencialmente, na barbearia, junto com as User Stories, os requisitos e as metas, antes do documento 24 (E8). A 14/12/2026 o proprietário confirmou que tem clientes com números estrangeiros; o RF04 foi revisto para os aceitar ([registo](../entrevistas/2026-12-14-P1-respostas.md)).

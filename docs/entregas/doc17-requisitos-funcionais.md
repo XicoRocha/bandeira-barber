@@ -15,7 +15,7 @@ Papéis: **cliente** (sem conta), **barbeiro** (com conta, vê e altera só a su
 | RF01 | O sistema deve mostrar ao cliente os serviços ativos, com o nome, o preço e a duração. | US01 | M |
 | RF02 | O sistema deve calcular as horas livres de um barbeiro para um serviço e um dia, mostrando só as horas em que a duração completa do serviço cabe no horário do barbeiro, fora de folgas e bloqueios e sem sobreposição com outras marcações ativas. | US02 | M |
 | RF03 | O sistema deve permitir escolher «qualquer barbeiro», mostrar as horas em que pelo menos um barbeiro está livre e atribuir a marcação a um barbeiro livre nessa hora. | US02 | M |
-| RF04 | O sistema deve criar a marcação só com o nome e um número de telemóvel português válido, sem conta nem palavra-passe, e mostrar ao cliente o resumo da marcação (serviço, barbeiro, dia e hora). | US03 | M |
+| RF04 | O sistema deve criar a marcação só com o nome e um número de telemóvel válido (português, ou estrangeiro em formato internacional; não aceita números fixos), sem conta nem palavra-passe, e mostrar ao cliente o resumo da marcação (serviço, barbeiro, dia e hora). | US03 | M |
 | RF05 | O sistema deve impedir que duas marcações ativas se sobreponham para o mesmo barbeiro, mesmo quando são confirmadas ao mesmo tempo, e avisar o cliente cuja marcação não foi criada. | US04 | M |
 
 ### Cancelar e reagendar (EP2)
@@ -103,7 +103,7 @@ Notas:
 - As faltas contam na ocupação, porque a hora esteve reservada, mas são mostradas à parte.
 - As fórmulas de cancelamento e de faltas dão os mesmos valores que os relatórios da BUK (68 ÷ 410 = 16,6 % e 1 ÷ 410 = 0,2 % em outubro de 2026). A BUK não mostra como calcula a ocupação, por isso a fórmula da ocupação é a proposta da equipa e tem de ser confirmada com o proprietário.
 
-- **Telemóveis portugueses.** A recusa de números não portugueses (RF04 e RNF08) é uma proposta da equipa para limitar o envio de SMS a números arbitrários (risco R8), e não uma decisão do proprietário. A 14/12/2026 foi-lhe perguntado se tem clientes com número estrangeiro.
+- **Números estrangeiros.** A primeira versão do RF04 só aceitava telemóveis portugueses, por proposta da equipa, para limitar o abuso dos SMS (R8). A 14/12/2026 o proprietário disse que tem clientes com números estrangeiros ([registo](../entrevistas/2026-12-14-P1-respostas.md)). Por isso passam a aceitar-se números estrangeiros em formato internacional; o abuso é controlado pelo limite de marcações por número (RNF08).
 
 ## 3. Resumo
 
