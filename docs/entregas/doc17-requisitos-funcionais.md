@@ -91,16 +91,19 @@ As fórmulas aplicam-se a um período (por omissão, uma semana de segunda a dom
 | --- | --- |
 | Minutos disponíveis | Soma dos minutos do horário dos barbeiros no período, menos folgas e bloqueios |
 | Taxa de ocupação | Minutos das marcações não canceladas (concluídas, faltas e por realizar) ÷ minutos disponíveis × 100 |
+| Total de marcações | Marcações do período (pela data da marcação) em qualquer estado: por realizar, concluídas, faltas e canceladas. É o denominador das taxas de cancelamento, de reagendamento e de faltas e da origem |
 | Taxa de cancelamento | Marcações canceladas ÷ total de marcações do período × 100 |
-| Taxa de reagendamento | Marcações reagendadas ÷ total de marcações do período × 100 |
+| Taxa de reagendamento | Marcações reagendadas ÷ total de marcações do período × 100. Uma marcação é reagendada se a hora mudou pelo menos uma vez, pelo cliente ou pelo barbeiro; conta uma só vez, no período da nova hora |
 | Taxa de faltas | Marcações com estado «falta» ÷ total de marcações do período × 100 |
-| Taxa de vagas reocupadas | Minutos de marcações canceladas cujo horário voltou a ser marcado ÷ minutos de marcações canceladas × 100 |
+| Taxa de vagas reocupadas | Minutos de marcações canceladas que ficaram ocupados por outra marcação não cancelada, do mesmo barbeiro e criada depois do cancelamento ÷ minutos de marcações canceladas no período × 100 |
 | Origem das marcações | Marcações de cada origem ÷ total de marcações do período × 100 |
 
 Notas:
 - Um reagendamento não conta como cancelamento: a marcação mantém-se, com outra hora.
 - As faltas contam na ocupação, porque a hora esteve reservada, mas são mostradas à parte.
 - As fórmulas de cancelamento e de faltas dão os mesmos valores que os relatórios da BUK (68 ÷ 410 = 16,6 % e 1 ÷ 410 = 0,2 % em outubro de 2026). A BUK não mostra como calcula a ocupação, por isso a fórmula da ocupação é a proposta da equipa e tem de ser confirmada com o proprietário.
+
+- **Telemóveis portugueses.** A recusa de números não portugueses (RF04 e RNF08) é uma proposta da equipa para limitar o envio de SMS a números arbitrários (risco R8), e não uma decisão do proprietário. A 14/12/2026 foi-lhe perguntado se tem clientes com número estrangeiro.
 
 ## 3. Resumo
 

@@ -34,6 +34,8 @@ US07 é Should, e não Must como o épico, porque o proprietário não tem hoje 
 | US10 | Como proprietário, quero definir um ou mais lembretes e a antecedência de cada um (por exemplo, na véspera e 1 hora antes), para avisar os clientes a tempo. | **Dados** dois lembretes (véspera às 20:00 e 1 hora antes), **quando** chega cada momento, **então** o lembrete é enviado às marcações ainda ativas. **Dada** uma marcação criada depois do momento de um lembrete, **então** esse lembrete não é enviado. **Dada** uma marcação cancelada, **então** não recebe lembretes. | M | B1 (1 hora antes); C4, C6, C7 (véspera); Robotham et al. (2016) |
 | US11 | Como proprietário, quero escolher o canal das mensagens (SMS ou email), para controlar o custo e chegar aos clientes. | **Dado** que ativo um canal, **quando** é enviada uma mensagem, **então** sai por esse canal. **Dado** o email ativo e um cliente sem email, **então** a mensagem segue por SMS, se estiver ativo. O WhatsApp fica em avaliação na E7 (custo e condições do fornecedor). | S | C3, C6, C7 (preferências divididas) |
 
+US11 é Should, e não Must como o épico, porque a confirmação e os lembretes (US08 e US10) funcionam com um só canal; a escolha entre SMS e email serve sobretudo para controlar o custo (RNF19).
+
 ## EP4: Agenda do dia e marcações ao balcão
 
 | ID | User Story | Critérios de aceitação | Prior. | Fonte |
@@ -116,4 +118,4 @@ INVEST: independente, negociável, valiosa, estimável, pequena e testável.
 
 ## Validação com o Product Owner
 
-As prioridades dos épicos foram validadas pelo proprietário a 9/12/2026 (documento 15). As User Stories e as exceções de prioridade (US07, US15, US22, US23 e US26) são apresentadas ao proprietário na estimativa e priorização (documento 24).
+As prioridades dos épicos foram validadas pelo proprietário a 9/12/2026 (documento 15). As User Stories e as exceções de prioridade (US07, US11, US15, US22, US23 e US26) são apresentadas ao proprietário na estimativa e priorização (documento 24). A sessão foi pedida ao proprietário a 14/12/2026, para antes de janeiro.

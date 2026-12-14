@@ -49,7 +49,7 @@ Cobertura: RF01 a RF30 aparecem todos na coluna «Requisitos». A matriz de rast
 
 ## 4. Especificação dos casos de uso principais
 
-Especificam-se em detalhe os casos de uso que concretizam as prioridades do proprietário: marcar, cancelar e reagendar sem esforço, a agenda com as marcações feitas pelos barbeiros, a página com a identidade da barbearia e os indicadores de ocupação. Os restantes estão descritos de forma resumida na secção 5.
+Especificam-se em detalhe os casos de uso que concretizam as prioridades do proprietário: marcar, cancelar e reagendar sem esforço, a agenda com as marcações feitas pelos barbeiros, a página com a identidade da barbearia e os indicadores de ocupação, e ainda o apagamento de dados (UC16), que é Must por ser uma obrigação legal. Os restantes estão descritos de forma resumida na secção 5.
 
 ### UC02 Marcar online
 
@@ -224,6 +224,28 @@ A confirmação segue os passos 3 e 4, disparada pela criação ou alteração d
 - 3a. Não há meta definida: o sistema mostra só os valores e sugere definir a meta.
 - 2a. O período não tem marcações: o sistema indica que não há dados, em vez de mostrar 0 %.
 
+### UC16 Apagar dados de cliente
+
+| | |
+| --- | --- |
+| **Ator principal** | Proprietário |
+| **Objetivo** | Cumprir um pedido de apagamento ou o prazo de conservação, sem perder os indicadores |
+| **Pré-condições** | Sessão iniciada como proprietário; o cliente existe |
+| **Pós-condições** | O nome, o telemóvel e o email deixam de existir; as marcações passadas ficam sem dados pessoais e continuam a contar nos indicadores; ficam registadas a data do pedido e a da execução |
+| **Requisitos** | RF28, RF29; RNF03 |
+
+**Fluxo principal**
+1. O proprietário abre a ficha do cliente e escolhe «Apagar dados do cliente».
+2. Indica se o apagamento é a pedido do cliente e, nesse caso, a data do pedido.
+3. O sistema mostra quantas marcações passadas ficam sem dados pessoais e pede confirmação.
+4. O proprietário confirma.
+5. O sistema elimina os dados pessoais, desliga as marcações do cliente e regista a data da execução.
+6. Se foi a pedido, o sistema envia ao cliente uma mensagem a confirmar o apagamento, antes de eliminar o contacto.
+
+**Fluxos alternativos**
+- 3a. O cliente tem marcações futuras: o sistema lista-as e pede ao proprietário que as cancele, antes de apagar.
+- 5a. O apagamento é automático, por o cliente não ter marcações há mais do que o prazo definido (RNF03): o sistema faz os passos 5 e 6 sem pedido e regista-o como automático.
+
 ## 5. Casos de uso resumidos
 
 | ID | Descrição |
@@ -236,7 +258,6 @@ A confirmação segue os passos 3 e 4, disparada pela criação ou alteração d
 | UC11 | O proprietário define o horário de cada barbeiro, as folgas e os bloqueios; se um bloqueio coincidir com marcações, o sistema lista-as sem as apagar. |
 | UC12 | O proprietário cria, desativa e reativa contas de barbeiro. |
 | UC15 | Ao abrir uma marcação, o barbeiro vê as marcações, faltas e cancelamentos anteriores do cliente. |
-| UC16 | O proprietário apaga os dados de um cliente, por iniciativa própria ou a pedido; o nome e o telemóvel são eliminados e as marcações passadas ficam sem dados pessoais. A data do pedido e da execução fica registada. |
 | UC17 | O cliente inscreve-se na lista de espera de um dia e de um barbeiro; quando há um cancelamento, é avisado (UC03, passo 5). |
 
 ## 6. Validação
