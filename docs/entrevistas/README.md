@@ -6,6 +6,10 @@ Esta pasta guarda o registo das conversas feitas em dezembro de 2026 para o Spri
 - recolher os valores de referência do OE1 (marcações por semana, canais usados e faltas);
 - dar à lacuna (secção 2.3) uma segunda fonte, além do proprietário.
 
+## Antes de dezembro
+
+A conversa de 17 de novembro de 2026 com o proprietário foi presencial e não foi gravada. O resumo foi-lhe enviado por mensagem e ele confirmou-o e corrigiu-o por escrito a 28 de novembro: ver [2026-11-28-P1-mensagens.md](2026-11-28-P1-mensagens.md) e a [captura](capturas/2026-11-28-P1-mensagens.png). É a fonte do custo de 33 € por mês e da citação «o site é sempre igual para todos».
+
 ## Participantes
 
 | Código | Papel | Relação com a equipa |
