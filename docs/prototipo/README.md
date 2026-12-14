@@ -4,7 +4,7 @@
 | --- | --- |
 | Onde está | Branch [`prototipo-v0`](https://github.com/XicoRocha/bandeira-barber/tree/prototipo-v0) e etiqueta `v0-prototipo-exploratorio` |
 | Commits | `510adff` (25 set 2026, criação do projeto Next.js) e `422da54` (28 set 2026, app de marcações) |
-| Feito por | [PREENCHER] |
+| Feito por | Francisco Rocha, com apoio de IA generativa (declarado na secção 1.4 do relatório e na coautoria do commit `422da54`) |
 | Antes do projeto? | Sim. O projeto começou formalmente a 2 de novembro de 2026 |
 | Publicado? | Não. Corre só localmente, com dados fictícios |
 
@@ -20,7 +20,7 @@ Seguindo a Design Science Research (secção 1.4 do relatório), o protótipo é
 1. Os requisitos são levantados nas entregas E5 e E6 a partir do Product Owner e da literatura, **sem partir do código**.
 2. Só depois o protótipo é comparado com cada requisito, e o resultado (cumprido, cumprido em parte, em falta, a corrigir) fica na matriz de rastreabilidade (secção 2.9).
 3. A partir daí, qualquer alteração ao código parte de um item do quadro ligado ao requisito que a justifica.
-4. O protótipo revisto é apresentado como **Documento 22 (Wireframes ou protótipo)**, na entrega E7.
+4. A comparação com os requisitos, as capturas dos ecrãs e os wireframes do que falta estão no [Documento 22](../entregas/doc22-wireframes-prototipo.md) (entrega E7): 7 requisitos cumpridos, 14 em parte e 9 em falta.
 
 ## Limitações conhecidas
 
