@@ -1,0 +1,31 @@
+digraph arq {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.45, ranksep=0.8, bgcolor="white"];
+  node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#f4f4f4", color="#555555"];
+  edge [fontname="Helvetica", fontsize=9, color="#444444"];
+
+  subgraph cluster_users {
+    label="Dispositivos dos utilizadores"; style="rounded,dashed"; color="#999999";
+    Cliente  [label="Cliente\n(browser do telemóvel)"];
+    Gestao   [label="Barbeiro / proprietário\n(browser)"];
+  }
+
+  subgraph cluster_srv {
+    label="Servidor na UE (proposta: Hetzner, Alemanha)"; style="rounded"; color="#2f5597";
+    App  [label="Aplicação web (Next.js, TypeScript)\npáginas, ações do servidor, API\nautorização em cada pedido (RNF05)", fillcolor="#d9e2ef"];
+    Tarefa [label="Tarefa dos lembretes\n(corre a cada 5 min, RNF10)\nlê e envia a fila de mensagens", fillcolor="#d9e2ef"];
+    BD   [label="PostgreSQL\nrestrição de sobreposição (RNF09)\ncópia de segurança diária", shape=cylinder, fillcolor="#fff3d6"];
+  }
+
+  SMS   [label="Fornecedor de SMS\n(proposta: Infobip)", fillcolor="#eeeeee"];
+  Email [label="Fornecedor de email\n(proposta: Brevo)", fillcolor="#eeeeee"];
+
+  Cliente -> App [label="HTTPS (RNF07)"];
+  Gestao  -> App [label="HTTPS + sessão"];
+  App -> BD [label="SQL"];
+  Tarefa -> BD [label="marcações e\nmensagens pendentes"];
+  App -> Email [label="confirmação\n(API HTTPS)"];
+  Tarefa -> SMS [label="lembrete\n(API HTTPS)"];
+  Tarefa -> Email [label="lembretes por email"];
+  SMS -> Cliente [label="SMS com a ligação pessoal", style=dashed];
+  Email -> Cliente [label="email", style=dashed];
+}

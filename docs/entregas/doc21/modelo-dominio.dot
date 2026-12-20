@@ -1,0 +1,81 @@
+digraph dominio {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, nodesep=0.5, ranksep=0.7, bgcolor="white"];
+  node  [shape=plain, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, arrowhead=none, color="#444444"];
+
+  Configuracao [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Configuração</b> (única)</td></tr>
+    <tr><td align="left">nome, morada, telefone<br align="left"/>textos, logótipo, cores, fotografias<br align="left"/>limiteCancelamentoHoras<br align="left"/>limiteAtrasoMin (20)<br align="left"/>metaOcupacao<br align="left"/>canaisAtivos<br align="left"/>prazoConservacaoMeses<br align="left"/></td></tr></table>>];
+
+  Conta [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Conta</b></td></tr>
+    <tr><td align="left">email, nome<br align="left"/>hashPalavraPasse<br align="left"/>papel: proprietário | barbeiro<br align="left"/>ativa<br align="left"/></td></tr></table>>];
+
+  Barbeiro [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Barbeiro</b></td></tr>
+    <tr><td align="left">nome, ativo, ordem<br align="left"/></td></tr></table>>];
+
+  Horario [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Horário</b></td></tr>
+    <tr><td align="left">diaSemana<br align="left"/>início, fim<br align="left"/></td></tr></table>>];
+
+  Bloqueio [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Bloqueio</b></td></tr>
+    <tr><td align="left">tipo: folga | férias | pausa<br align="left"/>início, fim, motivo<br align="left"/></td></tr></table>>];
+
+  Servico [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Serviço</b></td></tr>
+    <tr><td align="left">nome, descrição<br align="left"/>duraçãoMin, preço<br align="left"/>ativo<br align="left"/></td></tr></table>>];
+
+  Cliente [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Cliente</b></td></tr>
+    <tr><td align="left">nome<br align="left"/>telemóvel (E.164, único)<br align="left"/>email (opcional)<br align="left"/>notas<br align="left"/>apagadoEm (dados pessoais nulos)<br align="left"/></td></tr></table>>];
+
+  Marcacao [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fff3d6">
+    <tr><td bgcolor="#f2c66d"><b>Marcação</b></td></tr>
+    <tr><td align="left">início, fim, preço<br align="left"/>estado: ativa | concluída | falta | cancelada<br align="left"/>origem: online | telefone | mensagem<br align="left"/>        | balcão | sem marcação<br align="left"/>códigoLigação (aleatório, único)<br align="left"/>criadaEm, canceladaEm<br align="left"/></td></tr></table>>];
+
+  Alteracao [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Alteração da marcação</b></td></tr>
+    <tr><td align="left">tipo: criação | cancelamento | reagendamento<br align="left"/>      | reagendamento por atraso | estado<br align="left"/>inícioAnterior, inícioNovo<br align="left"/>feitaPor: cliente | conta<br align="left"/>data<br align="left"/></td></tr></table>>];
+
+  Modelo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Modelo de mensagem</b></td></tr>
+    <tr><td align="left">tipo: confirmação | lembrete | cancelamento<br align="left"/>canal: SMS | email<br align="left"/>texto com campos automáticos<br align="left"/></td></tr></table>>];
+
+  Lembrete [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Lembrete</b> (regra)</td></tr>
+    <tr><td align="left">antecedência (ex.: véspera 20:00; 1 h)<br align="left"/>canal, ativo<br align="left"/></td></tr></table>>];
+
+  Mensagem [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Mensagem</b> (envio)</td></tr>
+    <tr><td align="left">canal, destino, texto final<br align="left"/>previstaPara, enviadaEm<br align="left"/>estado: pendente | enviada | falhou<br align="left"/>tentativas, idFornecedor, erro<br align="left"/></td></tr></table>>];
+
+  Pedido [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f4">
+    <tr><td bgcolor="#d9e2ef"><b>Pedido de apagamento</b></td></tr>
+    <tr><td align="left">dataPedido, meio<br align="left"/>dataExecução, executadoPor<br align="left"/></td></tr></table>>];
+
+  Espera [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eeeeee">
+    <tr><td bgcolor="#cccccc"><b>Inscrição em lista de espera</b> (Could)</td></tr>
+    <tr><td align="left">dia, criadaEm, avisadaEm<br align="left"/></td></tr></table>>];
+
+  Conta -> Barbeiro [taillabel="0..1", headlabel="0..1", label=" é "];
+  Barbeiro -> Horario [taillabel="1", headlabel="*"];
+  Barbeiro -> Bloqueio [taillabel="1", headlabel="*"];
+  Barbeiro -> Marcacao [taillabel="1", headlabel="*", label=" atende "];
+  Servico -> Marcacao [taillabel="1", headlabel="*"];
+  Cliente -> Marcacao [taillabel="1", headlabel="*", label=" faz "];
+  Marcacao -> Alteracao [taillabel="1", headlabel="1..*"];
+  Marcacao -> Mensagem [taillabel="1", headlabel="*"];
+  Lembrete -> Mensagem [taillabel="0..1", headlabel="*", label=" gera "];
+  Modelo -> Lembrete [taillabel="1", headlabel="*", label=" usa "];
+  Modelo -> Mensagem [taillabel="1", headlabel="*"];
+  Cliente -> Pedido [taillabel="1", headlabel="0..*"];
+  Conta -> Pedido [taillabel="1", headlabel="*", label=" executa "];
+  Cliente -> Espera [taillabel="1", headlabel="*"];
+  Barbeiro -> Espera [taillabel="0..1", headlabel="*"];
+
+  {rank=same; Configuracao; Conta; Modelo;}
+  {rank=same; Barbeiro; Servico; Cliente; Lembrete;}
+  {rank=same; Marcacao; Pedido; Espera;}
+}
