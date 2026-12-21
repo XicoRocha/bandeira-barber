@@ -7,7 +7,7 @@ Projeto de Engenharia Informática (ISLA — Instituto Politécnico de Gestão e
 | Dupla | João Mouta (a22409272) · Francisco Rocha (a22401621) |
 | Orientador | Professor José Augusto Monteiro |
 | Product Owner | Proprietário da Bandeira Barber |
-| Fase atual | Planeamento — Sprint 2 (E5 a E8); entregas E5 e E6 a 13 de dezembro de 2026 |
+| Fase atual | Planeamento — Sprint 2 (E5 a E8); E7 entregue a 20 de dezembro de 2026; E8 a 3 de janeiro de 2027 |
 | Quadro Scrum | [Bandeira Barber — Scrum](https://github.com/users/XicoRocha/projects/2) |
 
 ## Onde está o quê

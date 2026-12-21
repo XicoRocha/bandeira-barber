@@ -20,10 +20,12 @@ O protótipo v0 é um artefacto anterior ao projeto ([README do protótipo](../p
 
 | Prioridade | Cumprido | Em parte | Em falta | Total |
 | --- | --- | --- | --- | --- |
-| Must | 7 | 10 | 4 | 21 |
+| Must | 6 | 11 | 4 | 21 |
 | Should | 0 | 4 | 4 | 8 |
 | Could | 0 | 0 | 1 | 1 |
-| **Total** | **7** | **14** | **9** | **30** |
+| **Total** | **6** | **15** | **9** | **30** |
+
+Revisão de 20/12/2026: o RF10 passou de «Cumprido» para «Em parte», porque foi revisto no documento 21 para baixar o custo dos SMS. A versão de 14/12/2026 deste documento tinha 7 cumpridos e 14 em parte.
 
 O protótipo cobre bem o núcleo da marcação online (EP1): horas livres, «qualquer barbeiro» e a proteção contra marcações sobrepostas. Também cobre a configuração dos serviços.
 
@@ -46,7 +48,7 @@ O que falta coincide com a lacuna identificada na secção 2.3:
 | RF07 | M | Cumprido | Cancelar pela ligação liberta a hora de imediato e a marcação aparece como cancelada na agenda. | `src/app/m/[token]/actions.ts` |
 | RF08 | M | Em falta | Não há reagendamento: o cliente tem de cancelar e marcar de novo, o que conta como cancelamento. Ver wireframes W1 e W2. | — |
 | RF09 | S | Em parte | O proprietário define «Cancelar até … h antes» e, depois disso, a página mostra o telefone. Falta aplicar ao reagendamento, que não existe. | `src/app/m/[token]/page.tsx`, Definições |
-| RF10 | M | Cumprido | Confirmação enviada ao criar a marcação online. Nas marcações feitas pelo barbeiro, o envio é opcional. Inclui serviço, barbeiro, dia, hora e ligação. | `src/lib/notify.ts`, `src/app/marcar/actions.ts` |
+| RF10 | M | Em parte | Confirmação enviada ao criar a marcação, com serviço, barbeiro, dia, hora e ligação. Mas envia sempre por SMS, e o RF10 revisto a 20/12/2026 (documento 21) pede a confirmação no ecrã e por email, com SMS só como opção do proprietário nas marcações feitas pelos barbeiros. | `src/lib/notify.ts`, `src/app/marcar/actions.ts` |
 | RF11 | M | Em falta | Textos fixos no código, sem campos automáticos, sem pré-visualização e sem contagem de SMS. Ver W3. | `src/lib/notify.ts` |
 | RF12 | M | Em parte | Um único lembrete, fixo na véspera, enviado uma vez por dia por uma tarefa automática e só a marcações ativas. Não é configurável nem permite mais de um lembrete. | `src/app/api/cron/lembretes/route.ts`, `vercel.json` |
 | RF13 | S | Em parte | Envia sempre SMS e também email quando o cliente o deu. O proprietário não pode escolher os canais e não há troca de canal quando um falha. | `src/lib/notify.ts` |
@@ -108,7 +110,7 @@ O RF30 (Could) fica sem wireframe até à priorização do documento 24.
 
 ## 5. O que muda no protótipo
 
-1. **Base do desenvolvimento.** Os 7 requisitos cumpridos mantêm-se. Os 14 em parte e os 9 em falta passam a itens do quadro, cada um ligado ao seu requisito, pela ordem de prioridade do documento 24.
+1. **Base do desenvolvimento.** Os 6 requisitos cumpridos mantêm-se. Os 15 em parte e os 9 em falta passam a itens do quadro, cada um ligado ao seu requisito, pela ordem de prioridade do documento 24.
 2. **Fórmula da ocupação.** O protótipo calcula a ocupação só com as marcações já realizadas e não conta as faltas. O documento 17 conta todas as marcações não canceladas (concluídas, faltas e por realizar). Por isso, com os mesmos dados fictícios, o protótipo mostra 66 % para os últimos 30 dias (Figura 7). O cálculo passa a seguir o documento 17, depois de validada a fórmula com o proprietário.
 3. **Lembretes e custo.** O protótipo envia sempre SMS na confirmação, no lembrete e no cancelamento. Para não ultrapassar os 33 €/mês do RNF19, a escolha dos canais (RF13) e o número de SMS por marcação ficam decididos no documento 21.
 4. **O que o protótipo tem e não está nos requisitos:**

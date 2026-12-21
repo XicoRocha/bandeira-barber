@@ -31,10 +31,10 @@ Papéis: **cliente** (sem conta), **barbeiro** (com conta, vê e altera só a su
 
 | ID | Requisito | US | Prior. |
 | --- | --- | --- | --- |
-| RF10 | O sistema deve enviar uma confirmação quando uma marcação é criada (online ou pelo barbeiro), com o serviço, o barbeiro, o dia, a hora e a ligação pessoal. | US08 | M |
+| RF10 | O sistema deve mostrar a confirmação no ecrã quando a marcação é criada online e enviá-la por email quando o cliente deu email, com o serviço, o barbeiro, o dia, a hora e a ligação pessoal. Nas marcações feitas pelos barbeiros, só envia confirmação por SMS se o proprietário o ativar. A ligação pessoal segue sempre no lembrete por SMS (revisto a 20/12/2026, documento 21, secção 3.3). | US08 | M |
 | RF11 | O sistema deve permitir ao proprietário escrever o texto da confirmação e de cada lembrete com campos automáticos (nome do cliente, dia, hora, barbeiro, serviço e ligação), mostrar uma pré-visualização com o número de caracteres e de SMS e recusar campos desconhecidos. | US09 | M |
 | RF12 | O sistema deve permitir definir um ou mais lembretes com a antecedência de cada um e enviá-los só às marcações ativas, sem enviar um lembrete cujo momento já passou quando a marcação foi criada. | US10 | M |
-| RF13 | O sistema deve permitir ao proprietário ativar os canais de envio (SMS e email) e, quando o canal escolhido não está disponível para um cliente, usar o outro canal ativo. | US11 | S |
+| RF13 | O sistema deve permitir ao proprietário escolher o canal (SMS ou email) por tipo de mensagem e por lembrete e, quando o canal escolhido não está disponível para um cliente, usar o outro canal ativo (revisto a 20/12/2026, documento 21). | US11 | S |
 
 ### Agenda e marcações feitas pelos barbeiros (EP4)
 

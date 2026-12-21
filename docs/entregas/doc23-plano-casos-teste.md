@@ -83,13 +83,13 @@ Prior.: prioridade do requisito. v0: resultado esperado no protótipo pré-exist
 
 | ID | Requisito (US) | Prior. | Nível | Dado / Quando / Então | v0 |
 | --- | --- | --- | --- | --- | --- |
-| CT14 | RF10 (US08), RNF10 | M | Integração | **Dada** uma marcação online, **quando** é guardada, **então** em menos de 1 minuto o fornecedor de teste recebe uma mensagem com o serviço, o barbeiro, o dia, a hora e a ligação pessoal. | Passa |
-| CT15 | RF10 (US08) | M | Integração | **Dada** uma marcação registada por B1 com origem «telefone», **quando** é guardada, **então** o cliente também recebe a confirmação. | Em parte (envio opcional) |
+| CT14 | RF10 (US08), RNF10 | M | Integração | **Dada** uma marcação online de um cliente que deu email, **quando** é guardada, **então** o ecrã mostra a confirmação com a ligação pessoal e, em menos de 1 minuto, o fornecedor de email de teste recebe uma mensagem com o serviço, o barbeiro, o dia, a hora e a ligação. **Dado** um cliente sem email, **então** só aparece a confirmação no ecrã e não sai nenhum SMS. | Em parte (envia sempre SMS) |
+| CT15 | RF10 (US08), RF13 | M | Integração | **Dada** uma marcação registada por B1 com origem «telefone» e a opção «confirmação por SMS nas marcações dos barbeiros» ativa, **quando** é guardada, **então** o cliente recebe a confirmação por SMS. **Com** a opção desativada, **então** não sai SMS de confirmação, e a ligação pessoal segue no lembrete da véspera. | Em parte (envio opcional, sem regra) |
 | CT16 | RF11 (US09) | M | Unitário | **Dado** o texto «Olá {nome}, até amanhã às {hora}. Mudar: {ligacao}», **quando** o proprietário o guarda, **então** vê a pré-visualização com dados de exemplo e o número de caracteres e de SMS. **Dado** um texto com {preco}, **então** não é guardado e o campo é assinalado. | Falha |
 | CT17 | RF11 (US09) | M | Unitário | **Dado** um texto de 100 caracteres sem acentos, **quando** é pré-visualizado, **então** indica 1 SMS. **Dado** o mesmo texto com um «ã», **então** indica 2 SMS (risco R8). | Falha |
 | CT18 | RF12 (US10), RNF10 | M | Integração | **Dada** uma marcação na terça-feira às 15:00, **quando** chegam segunda às 20:00 e terça às 14:00, **então** sai um lembrete em cada momento, até 5 minutos depois. | Em parte (só véspera, hora fixa) |
 | CT19 | RF12 (US10) | M | Integração | **Dada** uma marcação criada na terça às 14:30 para as 15:00, **então** nenhum dos dois lembretes é enviado. **Dada** uma marcação cancelada antes do lembrete, **então** não recebe lembretes. | Em parte |
-| CT20 | RF13 (US11) | S | Integração | **Dados** o email e o SMS ativos e um cliente sem email, **quando** sai a confirmação, **então** é enviada por SMS. **Dado** só o SMS ativo e um cliente com email, **então** não é enviado email. | Em parte (sem escolha de canais) |
+| CT20 | RF13 (US11) | S | Integração | **Dados** o lembrete da véspera por SMS e o lembrete de 1 hora antes por email, e um cliente com email, **quando** chegam as duas horas, **então** recebe o primeiro por SMS e o segundo por email. **Dado** um cliente sem email, **então** recebe só o SMS da véspera. | Em parte (sem escolha de canais) |
 
 ### EP4: Agenda e marcações feitas pelos barbeiros
 
@@ -176,8 +176,8 @@ O RNF06 é verificado em CT08 e CT10, o RNF09 em CT07 e o RNF15 em CT28.
 
 | Resultado esperado no v0 (casos dos RF) | Casos |
 | --- | --- |
-| Passa | 10 |
-| Em parte | 12 |
+| Passa | 9 |
+| Em parte | 13 |
 | Falha | 16 |
 
 A ligação completa entre User Stories, requisitos, casos de uso e casos de teste fica na matriz de rastreabilidade (documento 26, E8).

@@ -20,7 +20,7 @@ Seguindo a Design Science Research (secção 1.4 do relatório), o protótipo é
 1. Os requisitos são levantados nas entregas E5 e E6 a partir do Product Owner e da literatura, **sem partir do código**.
 2. Só depois o protótipo é comparado com cada requisito, e o resultado (cumprido, cumprido em parte, em falta, a corrigir) fica na matriz de rastreabilidade (secção 2.9).
 3. A partir daí, qualquer alteração ao código parte de um item do quadro ligado ao requisito que a justifica.
-4. A comparação com os requisitos, as capturas dos ecrãs e os wireframes do que falta estão no [Documento 22](../entregas/doc22-wireframes-prototipo.md) (entrega E7): 7 requisitos cumpridos, 14 em parte e 9 em falta.
+4. A comparação com os requisitos, as capturas dos ecrãs e os wireframes do que falta estão no [Documento 22](../entregas/doc22-wireframes-prototipo.md) (entrega E7): 6 requisitos cumpridos, 15 em parte e 9 em falta (o RF10 passou a «em parte» com a revisão de 20/12/2026).
 
 ## Limitações conhecidas
 
