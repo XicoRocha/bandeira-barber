@@ -2,7 +2,7 @@
 
 Entrega E7 (20/12/2026). Corresponde à secção 4.4 do relatório.
 
-Este documento define como o MVP vai ser verificado: o que se testa, em que níveis, com que dados e em que condições se dá uma funcionalidade por aceite. Os casos de teste partem dos critérios de aceitação das User Stories (documento 16) e dos requisitos (documentos 17 e 18). Há pelo menos um caso por requisito funcional (RF01 a RF30) e um caso ou uma lista de verificação por requisito não funcional (RNF01 a RNF19).
+Este documento define como o MVP vai ser verificado: o que se testa, em que níveis, com que dados e em que condições se dá uma funcionalidade por aceite. Os casos de teste partem dos critérios de aceitação das User Stories (documento 16) e dos requisitos (documentos 17 e 18). Há pelo menos um caso por requisito funcional (RF01 a RF31) e um caso ou uma lista de verificação por requisito não funcional (RNF01 a RNF19).
 
 Nesta fase de planeamento os casos não são executados. São executados no desenvolvimento, em cada sprint, e são condição da Definition of Done das User Stories (documento 20, ponto 3.4). A coluna «v0» indica o que se espera do protótipo pré-existente, segundo a comparação do documento 22: serve para saber à partida que casos vão falhar.
 
@@ -132,7 +132,7 @@ Dados da semana de teste (11 a 17/01/2027, sem folgas nem bloqueios): minutos di
 | ID | Requisito (US) | Prior. | Nível | Dado / Quando / Então | v0 |
 | --- | --- | --- | --- | --- | --- |
 | CT35 | RF27 (US24) | S | Sistema | **Dado** um cliente com 5 marcações anteriores, 1 falta e 2 cancelamentos, **quando** B1 abre uma nova marcação dele, **então** vê 5, 1 e 2. | Em parte (sem cancelamentos) |
-| CT36 | RF28 (US25) | S | Integração | **Dado** um cliente com 4 marcações passadas, **quando** o proprietário o apaga, **então** o nome e o telemóvel deixam de existir na base de dados, as 4 marcações ficam sem dados pessoais e os indicadores da semana não mudam. | Falha |
+| CT36 | RF28 (US25) | S | Integração | **Dado** um cliente com 4 marcações passadas, **quando** o proprietário o apaga, **então** o nome, o telemóvel, o email e as notas deixam de existir na base de dados, as mensagens desse cliente na fila ficam sem destino nem texto, as 4 marcações ficam sem dados pessoais e os indicadores da semana não mudam. **Dada** a reposição de uma cópia de segurança anterior, **então** o apagamento é aplicado de novo. | Falha |
 | CT37 | RF29 (US26) | M | Sistema | **Dado** um pedido de apagamento recebido a 12/01/2027, **quando** o proprietário o executa a 13/01/2027, **então** ficam registadas as duas datas, os dados são apagados como em CT36 e é enviada uma mensagem ao cliente. | Falha |
 
 ### EP9: Vagas libertadas
@@ -140,6 +140,14 @@ Dados da semana de teste (11 a 17/01/2027, sem folgas nem bloqueios): minutos di
 | ID | Requisito (US) | Prior. | Nível | Dado / Quando / Então | v0 |
 | --- | --- | --- | --- | --- | --- |
 | CT38 | RF30 (US27) | C | Sistema | **Dados** dois clientes em lista de espera para B1 no dia de teste, **quando** uma marcação de B1 nesse dia é cancelada, **então** os dois recebem a hora livre e a ligação; o primeiro a marcar fica com a hora e o segundo vê que já está ocupada. | Falha |
+
+### Casos acrescentados depois do parecer da E7 (29/12/2026)
+
+| ID | Requisito (US) | Prior. | Nível | Dado / Quando / Então | v0 |
+| --- | --- | --- | --- | --- | --- |
+| CT50 | RF31 (US28), RNF05 | M | Sistema | **Dada** a conta de B1, **quando** entra com a palavra-passe certa, **então** vê a sua agenda; com a errada, não entra. **Quando** pede para recuperar a palavra-passe, **então** recebe por email uma ligação que funciona uma só vez e deixa de funcionar ao fim de 1 hora. **Quando** termina sessão, **então** a sessão deixa de funcionar também noutro separador. | Em parte (sem recuperação) |
+| CT51 | RF02 (US02) | M | Unitário | **Dado** o passo de 15 minutos e o bloco 09:30–13:00, **quando** o cliente pede as horas de «Corte» (30 min) sem marcações, **então** as horas são 09:30, 09:45, 10:00, … até 12:30. **Com** o passo de 30 minutos, **então** são 09:30, 10:00, … até 12:30. | Passa |
+| CT52 | RF17 (US15) | S | Sistema | **Dada** uma marcação de B1 às 15:00 e um pedido do cliente por telefone, **quando** B1 a muda para as 17:00, **então** as 15:00 ficam livres, o cliente recebe a nova hora e a semana tem mais um reagendamento e nenhum cancelamento a mais. | Falha |
 
 ## 5. Casos de teste dos requisitos não funcionais
 
@@ -170,15 +178,15 @@ O RNF06 é verificado em CT08 e CT10, o RNF09 em CT07 e o RNF15 em CT28.
 
 | | Casos | Requisitos cobertos |
 | --- | --- | --- |
-| Requisitos funcionais | 38 (CT01–CT38) | RF01–RF30, todos com pelo menos um caso |
+| Requisitos funcionais | 41 (CT01–CT38 e CT50–CT52) | RF01–RF31, todos com pelo menos um caso |
 | Requisitos não funcionais | 11 (CT39–CT49) e 3 listas | RNF01–RNF19, todos |
-| **Total** | **49** | |
+| **Total** | **52** | |
 
 | Resultado esperado no v0 (casos dos RF) | Casos |
 | --- | --- |
-| Passa | 9 |
-| Em parte | 13 |
-| Falha | 16 |
+| Passa | 10 |
+| Em parte | 14 |
+| Falha | 17 |
 
 A ligação completa entre User Stories, requisitos, casos de uso e casos de teste fica na matriz de rastreabilidade (documento 26, E8).
 

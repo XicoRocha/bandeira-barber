@@ -2,7 +2,7 @@
 
 Entrega E6 (13/12/2026). Corresponde à secção 2.8 do relatório (diagrama e lista) e ao Anexo B (especificação).
 
-Os casos de uso agrupam os requisitos funcionais do documento 17 em interações completas entre um ator e o sistema. Todos os requisitos (RF01 a RF30) estão cobertos por pelo menos um caso de uso (secção 3). A prioridade de cada caso de uso é a mais alta dos requisitos que cobre.
+Os casos de uso agrupam os requisitos funcionais do documento 17 em interações completas entre um ator e o sistema. Todos os requisitos (RF01 a RF31) estão cobertos por pelo menos um caso de uso (secção 3). A prioridade de cada caso de uso é a mais alta dos requisitos que cobre.
 
 ## 1. Atores
 
@@ -26,7 +26,7 @@ Todos os casos de uso do barbeiro e do proprietário exigem sessão iniciada (UC
 
 | ID | Caso de uso | Ator principal | Requisitos | Prior. |
 | --- | --- | --- | --- | --- |
-| UC00 | Iniciar sessão | Barbeiro, proprietário | RF20; RNF05 | M |
+| UC00 | Iniciar sessão | Barbeiro, proprietário | RF20, RF31; RNF05 | M |
 | UC01 | Consultar serviços e horas livres | Cliente (incluído em UC02 e UC04) | RF01, RF02, RF03 | M |
 | UC02 | Marcar online | Cliente | RF04, RF05, RF06 | M |
 | UC03 | Cancelar marcação | Cliente | RF07, RF09 | M |
@@ -45,7 +45,7 @@ Todos os casos de uso do barbeiro e do proprietário exigem sessão iniciada (UC
 | UC16 | Apagar dados de cliente | Proprietário | RF28, RF29 | M |
 | UC17 | Entrar em lista de espera | Cliente | RF30 | C |
 
-Cobertura: RF01 a RF30 aparecem todos na coluna «Requisitos». A matriz de rastreabilidade completa (User Story → requisito → caso de uso → caso de teste) é o documento 26.
+Cobertura: RF01 a RF31 aparecem todos na coluna «Requisitos». A matriz de rastreabilidade completa (User Story → requisito → caso de uso → caso de teste) é o documento 26.
 
 ## 4. Especificação dos casos de uso principais
 
@@ -180,6 +180,7 @@ A confirmação segue os passos 3 e 4, disparada pela criação ou alteração d
 
 **Fluxos alternativos**
 - 2a. O cliente chegou mais atrasado do que o limite (20 minutos por omissão): o barbeiro escolhe «Reagendar por atraso», escolhe uma nova hora livre e o cliente recebe a nova hora; a marcação original não conta como falta.
+- 2b. O cliente pede, por telefone ou ao balcão, para mudar a hora: o barbeiro escolhe «Reagendar», escolhe uma nova hora livre e o cliente recebe a nova hora; conta como reagendamento, e não como cancelamento (RF17).
 - 3a. No fim do dia há marcações sem estado: o sistema destaca-as na agenda.
 
 ### UC13 Personalizar a página
@@ -250,7 +251,7 @@ A confirmação segue os passos 3 e 4, disparada pela criação ou alteração d
 
 | ID | Descrição |
 | --- | --- |
-| UC00 | O barbeiro ou o proprietário entra com as suas credenciais; o sistema verifica o papel em cada pedido (RNF05). Contas desativadas não entram. |
+| UC00 | O barbeiro ou o proprietário entra com as suas credenciais; o sistema verifica o papel em cada pedido (RNF05). Contas desativadas não entram. Quem esqueceu a palavra-passe pede uma ligação de recuperação por email, de uso único e válida durante 1 hora; terminar sessão invalida-a no servidor (RF31). |
 | UC01 | O sistema mostra os serviços ativos e calcula as horas livres (RF02, RF03). É incluído em UC02 e UC04. |
 | UC06 | O proprietário escreve o texto da confirmação e dos lembretes com campos automáticos, define a antecedência de cada lembrete e ativa os canais; o sistema mostra a pré-visualização e recusa campos desconhecidos. |
 | UC07 | O barbeiro vê as suas marcações do dia por ordem de hora; o proprietário vê as de todos. |

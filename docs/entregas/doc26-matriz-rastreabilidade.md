@@ -50,7 +50,7 @@ A matriz liga cada User Story aos requisitos funcionais que a concretizam, aos c
 | RNF02 | CT48 |
 | RNF03 | CT49 |
 | RNF04 | Lista de verificação |
-| RNF05 | CT21, CT27, CT39 |
+| RNF05 | CT21, CT27, CT39, CT50 |
 | RNF06 | CT08, CT10 |
 | RNF07 | CT40 |
 | RNF08 | CT06, CT41 |

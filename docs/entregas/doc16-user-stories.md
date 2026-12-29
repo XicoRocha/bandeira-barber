@@ -43,7 +43,7 @@ US11 é Should, e não Must como o épico, porque a confirmação e os lembretes
 | US12 | Como barbeiro, quero ver a minha agenda do dia por ordem de hora, para organizar o trabalho. | **Dado** que tenho marcações hoje, **quando** abro a agenda, **então** vejo a hora, o cliente e o serviço de cada uma, por ordem. O barbeiro vê só a sua agenda; o proprietário vê a de todos. | M | B1 |
 | US13 | Como barbeiro, quero registar marcações feitas por telefone, por mensagem ou ao balcão, e clientes sem marcação, para ter tudo no mesmo sistema. | **Dada** uma hora livre, **quando** registo o nome e o telemóvel e indico a origem (telefone, mensagem, balcão ou sem marcação), **então** a marcação aparece na agenda e conta nos indicadores. **Dada** uma hora ocupada, **então** o sistema avisa e não regista. | M | P1 (33 % feitas pelos barbeiros); C5, C6 |
 | US14 | Como barbeiro, quero marcar cada marcação como concluída ou falta, para que os números reflitam o que aconteceu. | **Dada** uma marcação cuja hora já passou, **quando** a marco como falta ou concluída, **então** o estado fica guardado e conta nos indicadores e na ficha do cliente. **Dado** o fim do dia, **então** as marcações ainda sem estado aparecem destacadas. | M | B1 («Sou eu que tenho que marcar a falta»); risco R10 |
-| US15 | Como barbeiro, quero reagendar uma marcação quando o cliente se atrasa mais do que o limite definido, para não atrasar os clientes seguintes. | **Dado** um atraso maior do que o limite (20 minutos por omissão), **quando** escolho reagendar, **então** escolho uma nova hora livre, o cliente recebe a nova hora e a marcação original não conta como falta. | S | P1 («para atrasos maiores a 20min pode ser preciso reagendamento») |
+| US15 | Como barbeiro, quero reagendar uma marcação quando o cliente me pede (por telefone ou ao balcão) ou quando se atrasa mais do que o limite definido, para não atrasar os clientes seguintes e não perder a marcação. | **Dado** um pedido do cliente ou um atraso maior do que o limite (20 minutos por omissão), **quando** escolho reagendar, **então** escolho uma nova hora livre, o cliente recebe a nova hora e a marcação conta como reagendamento, e não como cancelamento nem como falta. | S | P1 («para atrasos maiores a 20min pode ser preciso reagendamento») |
 
 US15 é Should porque o barbeiro pode, em alternativa, cancelar e criar uma nova marcação (US13).
 
@@ -54,6 +54,7 @@ US15 é Should porque o barbeiro pode, em alternativa, cancelar e criar uma nova
 | US16 | Como proprietário, quero criar, editar e desativar serviços (nome, preço e duração), para que a página mostre a oferta atual. | **Dado** um serviço novo com nome, preço e duração, **quando** guardo, **então** aparece na página de marcação. **Dado** um serviço desativado, **então** deixa de aparecer, mas as marcações já feitas mantêm-se. | M | P1 |
 | US17 | Como proprietário, quero definir o horário de cada barbeiro, as folgas e os bloqueios (almoço, férias), para que só apareçam horas reais. | **Dado** um bloqueio, **quando** um cliente vê as horas desse dia, **então** as horas bloqueadas não aparecem. **Dado** um bloqueio que coincide com marcações já feitas, **então** o sistema avisa e lista as marcações afetadas, sem as apagar. | M | P1, B1 |
 | US18 | Como proprietário, quero dar acesso a cada barbeiro, para que use a agenda sem ver as definições da barbearia. | **Dado** um barbeiro novo, **quando** o crio, **então** ele entra com a sua conta e só vê e altera a sua agenda. **Dado** um barbeiro desativado, **então** deixa de conseguir entrar. | M | Documento 13 (papéis) |
+| US28 | Como barbeiro ou proprietário, quero iniciar e terminar sessão e recuperar a palavra-passe, para entrar na gestão em segurança. | **Dados** um email e uma palavra-passe certos, **quando** entro, **então** vejo a minha área. **Dado** que peço para recuperar a palavra-passe, **então** recebo por email uma ligação de uso único, válida durante 1 hora. **Quando** termino sessão, **então** a sessão deixa de funcionar também noutros separadores. | M | Parecer da E7 (21/12/2026); RNF05, RNF07 |
 
 ## EP6: Página com a identidade da barbearia
 
@@ -109,12 +110,12 @@ INVEST: independente, negociável, valiosa, estimável, pequena e testável.
 | EP2 | US05–US07 | 2 | 1 | 0 |
 | EP3 | US08–US11 | 3 | 1 | 0 |
 | EP4 | US12–US15 | 3 | 1 | 0 |
-| EP5 | US16–US18 | 3 | 0 | 0 |
+| EP5 | US16–US18, US28 | 4 | 0 | 0 |
 | EP6 | US19–US20 | 2 | 0 | 0 |
 | EP7 | US21–US23 | 1 | 2 | 0 |
 | EP8 | US24–US26 | 1 | 2 | 0 |
 | EP9 | US27 | 0 | 0 | 1 |
-| **Total** | **27** | **19** | **7** | **1** |
+| **Total** | **28** | **20** | **7** | **1** |
 
 ## Validação com o Product Owner
 
