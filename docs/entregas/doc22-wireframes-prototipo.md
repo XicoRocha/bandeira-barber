@@ -20,12 +20,14 @@ O protótipo v0 é um artefacto anterior ao projeto ([README do protótipo](../p
 
 | Prioridade | Cumprido | Em parte | Em falta | Total |
 | --- | --- | --- | --- | --- |
-| Must | 6 | 11 | 4 | 21 |
-| Should | 0 | 4 | 4 | 8 |
+| Must | 6 | 12 | 4 | 22 |
+| Should | 1 | 4 | 4 | 9 |
 | Could | 0 | 0 | 1 | 1 |
-| **Total** | **6** | **15** | **9** | **30** |
+| **Total** | **7** | **16** | **9** | **32** |
 
 Revisão de 20/12/2026: o RF10 passou de «Cumprido» para «Em parte», porque foi revisto no documento 21 para baixar o custo dos SMS. A versão de 14/12/2026 deste documento tinha 7 cumpridos e 14 em parte.
+
+Revisão de 30/12/2026: foram acrescentados o RF31 (início e fim de sessão e recuperação da palavra-passe, parecer da E7) e o RF32 (adicionar ao calendário, pedido do proprietário a 29/12/2026). O RF31 fica em parte, porque o protótipo tem o início de sessão mas não a recuperação da palavra-passe; o RF32 fica cumprido, porque o protótipo já gera o ficheiro de calendário. Os totais passam a 32 requisitos.
 
 O protótipo cobre bem o núcleo da marcação online (EP1): horas livres, «qualquer barbeiro» e a proteção contra marcações sobrepostas. Também cobre a configuração dos serviços.
 
@@ -69,6 +71,8 @@ O que falta coincide com a lacuna identificada na secção 2.3:
 | RF28 | S | Em falta | Não é possível apagar um cliente. Ver W6. | — |
 | RF29 | M | Em falta | Não há registo de pedidos de apagamento. Ver W6. | — |
 | RF30 | C | Em falta | Não há lista de espera. | — |
+| RF31 | M | Em parte | Início de sessão com email e palavra-passe, com uma pausa a cada tentativa errada, e botão para terminar sessão. Mas terminar sessão só apaga o cookie: o token continua válido até 30 dias e não é invalidado no servidor, e não há recuperação da palavra-passe por email. | `src/app/admin/actions.ts` (`login`, `logout`), `src/lib/auth.ts` |
+| RF32 | S | Cumprido | A ligação pessoal tem «Adicionar ao calendário», que descarrega um ficheiro .ics com o serviço, o barbeiro, a hora, a morada (se estiver configurada) e um alarme 1 hora antes. | `src/app/m/[token]/ics/route.ts` |
 
 ## 3. Ecrãs do protótipo
 

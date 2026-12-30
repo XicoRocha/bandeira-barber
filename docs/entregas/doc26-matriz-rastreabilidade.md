@@ -8,18 +8,18 @@ A matriz liga cada User Story aos requisitos funcionais que a concretizam, aos c
 
 | US | RF | Prior. | Casos de uso | Casos de teste | Protótipo v0 |
 | --- | --- | --- | --- | --- | --- |
-| US01 | RF01 | M | UC01 | CT01 | Cumprido |
-| US02 | RF02 | M | UC01 | CT02, CT03, CT51 | Cumprido |
-| US02 | RF03 | M | UC01 | CT04 | Cumprido |
+| US01 | RF01 | M | UC01, UC02 | CT01 | Cumprido |
+| US02 | RF02 | M | UC01, UC02 | CT02, CT03, CT51 | Cumprido |
+| US02 | RF03 | M | UC01, UC02 | CT04 | Cumprido |
 | US03 | RF04 | M | UC02 | CT05, CT06 | Em parte |
 | US04 | RF05 | M | UC02 | CT07 | Cumprido |
-| US05 | RF06 | M | UC02 | CT08 | Em parte |
+| US05 | RF06 | M | UC02, UC03, UC04 | CT08 | Em parte |
 | US05 | RF07 | M | UC03 | CT09, CT10 | Cumprido |
-| US06 | RF06 | M | UC02 | CT08 | Em parte |
+| US06 | RF06 | M | UC02, UC03, UC04 | CT08 | Em parte |
 | US06 | RF08 | M | UC04 | CT11, CT12 | Em falta |
 | US07 | RF09 | S | UC03, UC04 | CT13 | Em parte |
-| US08 | RF06 | M | UC02 | CT08 | Em parte |
-| US08 | RF10 | M | UC05 | CT14, CT15 | Em parte |
+| US08 | RF06 | M | UC02, UC03, UC04 | CT08 | Em parte |
+| US08 | RF10 | M | UC02, UC05, UC08 | CT14, CT15, CT19 | Em parte |
 | US09 | RF11 | M | UC06 | CT16, CT17 | Em falta |
 | US10 | RF12 | M | UC05, UC06 | CT18, CT19 | Em parte |
 | US11 | RF13 | S | UC05, UC06 | CT15, CT20 | Em parte |

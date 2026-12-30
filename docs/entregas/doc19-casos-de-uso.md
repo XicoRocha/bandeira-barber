@@ -28,13 +28,13 @@ Todos os casos de uso do barbeiro e do proprietário exigem sessão iniciada (UC
 | --- | --- | --- | --- | --- |
 | UC00 | Iniciar sessão | Barbeiro, proprietário | RF20, RF31; RNF05 | M |
 | UC01 | Consultar serviços e horas livres | Cliente (incluído em UC02 e UC04) | RF01, RF02, RF03 | M |
-| UC02 | Marcar online | Cliente | RF04, RF05, RF06, RF32 | M |
-| UC03 | Cancelar marcação | Cliente | RF07, RF09 | M |
-| UC04 | Reagendar marcação | Cliente | RF08, RF09 | M |
+| UC02 | Marcar online | Cliente | RF01–RF06, RF10, RF32 | M |
+| UC03 | Cancelar marcação | Cliente | RF06, RF07, RF09 | M |
+| UC04 | Reagendar marcação | Cliente | RF06, RF08, RF09 | M |
 | UC05 | Enviar confirmação e lembretes | Temporizador | RF10, RF12, RF13 | M |
 | UC06 | Configurar mensagens | Proprietário | RF11, RF12, RF13 | M |
 | UC07 | Consultar agenda do dia | Barbeiro | RF14 | M |
-| UC08 | Registar marcação (telefone, balcão, sem marcação) | Barbeiro | RF15 | M |
+| UC08 | Registar marcação (telefone, balcão, sem marcação) | Barbeiro | RF10, RF15 | M |
 | UC09 | Registar estado (concluída, falta, atraso) | Barbeiro | RF16, RF17 | M |
 | UC10 | Gerir serviços | Proprietário | RF18 | M |
 | UC11 | Gerir horários, folgas e bloqueios | Proprietário | RF19 | M |
@@ -45,7 +45,7 @@ Todos os casos de uso do barbeiro e do proprietário exigem sessão iniciada (UC
 | UC16 | Apagar dados de cliente | Proprietário | RF28, RF29 | M |
 | UC17 | Entrar em lista de espera | Cliente | RF30 | C |
 
-Cobertura: RF01 a RF32 aparecem todos na coluna «Requisitos». A matriz de rastreabilidade completa (User Story → requisito → caso de uso → caso de teste) é o documento 26.
+Cobertura: RF01 a RF32 aparecem todos na coluna «Requisitos». A coluna indica todos os requisitos de cada caso de uso, incluindo os que vêm de casos de uso incluídos (UC01 em UC02), e coincide com o campo «Requisitos» das especificações da secção 4 (alinhado a 30/12/2026, parecer da E7). A matriz de rastreabilidade completa (User Story → requisito → caso de uso → caso de teste) é o documento 26.
 
 ## 4. Especificação dos casos de uso principais
 
@@ -59,7 +59,7 @@ Especificam-se em detalhe os casos de uso que concretizam as prioridades do prop
 | **Objetivo** | Marcar um serviço sem criar conta |
 | **Pré-condições** | Há pelo menos um serviço ativo e um barbeiro com horário definido |
 | **Pós-condições** | A marcação fica ativa, a hora deixa de estar livre e é enviada a confirmação (UC05) |
-| **Requisitos** | RF01–RF06, RF10 |
+| **Requisitos** | RF01–RF06, RF10, RF32 |
 
 **Fluxo principal**
 1. O cliente abre a página da barbearia e escolhe «Marcar».
@@ -68,12 +68,14 @@ Especificam-se em detalhe os casos de uso que concretizam as prioridades do prop
 4. O cliente escolhe o dia; o sistema mostra as horas livres (UC01).
 5. O cliente escolhe a hora e indica o nome e o telemóvel.
 6. O sistema valida o telemóvel, confirma que a hora continua livre e cria a marcação com uma ligação pessoal.
-7. O sistema mostra o resumo e envia a confirmação (UC05).
+7. O sistema mostra o resumo, com a opção «Adicionar ao calendário» (RF32), e envia a confirmação (UC05).
 
 **Fluxos alternativos**
 - 4a. Não há horas livres nesse dia: o sistema sugere o dia seguinte com horas livres (e, se existir, a lista de espera, UC17).
 - 6a. Telemóvel inválido: o sistema mostra o erro e volta ao passo 5.
 - 6b. A hora foi ocupada entretanto por outro cliente: o sistema avisa e volta ao passo 4, sem criar a marcação.
+
+Nota: no passo 6 o sistema valida o formato do telemóvel (móvel, português ou estrangeiro), mas não confirma que o número é do cliente com um código por SMS. A confirmação custaria um SMS por marcação e um passo a mais no formulário (RNF13, RNF19); o abuso é limitado pelo RNF08 e um número errado só faz com que o cliente não receba o lembrete (decisão de 30/12/2026, parecer da E7).
 
 ### UC03 Cancelar marcação
 
@@ -137,11 +139,11 @@ Especificam-se em detalhe os casos de uso que concretizam as prioridades do prop
 4. O sistema entrega a mensagem ao fornecedor pelo canal ativo e regista o envio.
 
 **Fluxos alternativos**
-- 2a. A marcação foi criada depois do momento do lembrete ou foi cancelada: não é enviada.
+- 2a. A marcação foi criada depois do momento do lembrete ou foi cancelada: o lembrete não é enviado. Se foi criada depois do lembrete por SMS, a ligação pessoal já seguiu na confirmação por SMS (ver abaixo).
 - 4a. O cliente não tem contacto para o canal ativo (por exemplo, email): o sistema usa o outro canal ativo, se houver.
 - 4b. O fornecedor recusa o envio: o sistema regista a falha e tenta de novo; a falha fica visível ao proprietário.
 
-A confirmação segue os passos 3 e 4, disparada pela criação ou alteração de uma marcação (UC02, UC04 e UC08).
+A confirmação segue os passos 3 e 4, disparada pela criação ou alteração de uma marcação (UC02, UC04 e UC08). Se a marcação for criada depois do momento do lembrete por SMS (por exemplo, no próprio dia), a confirmação sai por SMS com a ligação pessoal, em vez do lembrete, mesmo que o cliente não tenha dado email (RF10).
 
 ### UC08 Registar marcação feita pelo barbeiro
 

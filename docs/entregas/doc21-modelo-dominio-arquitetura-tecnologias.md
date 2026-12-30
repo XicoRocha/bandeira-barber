@@ -126,6 +126,8 @@ Volume: 87 marcações por semana × 52 ÷ 12 ≈ **377 marcações por mês**. 
 
 **Números estrangeiros.** O proprietário tem clientes com números estrangeiros, mas não se sabe quantos. Se 10 % dos SMS (38 por mês) forem para números estrangeiros, o cenário B sobe cerca de 1,01 € (todos para Espanha), 1,84 € (todos para a Alemanha) ou 3,63 € (todos para Cabo Verde, o destino mais caro da tabela). A percentagem é uma hipótese da equipa, a confirmar com o proprietário.
 
+**Ligação pessoal nas marcações em cima da hora** (revisto a 30/12/2026, parecer da E7). No cenário B, quem não dá email só recebe a ligação pessoal no lembrete da véspera. Se a marcação for criada depois desse lembrete (por exemplo, no próprio dia), a confirmação sai logo por SMS, com a ligação, em vez do lembrete (RF10). O número de SMS não aumenta, porque essa marcação já não recebe o lembrete.
+
 **Alojamento.**
 
 | Opção | Custo por mês | Observações |
@@ -134,7 +136,7 @@ Volume: 87 marcações por semana × 52 ÷ 12 ≈ **377 marcações por mês**. 
 | H2. Vercel Pro (aplicação) e Supabase Free (base de dados em Frankfurt) | 20 USD (≈ 18,34 €) sem IVA | O Supabase Free não tem cópias de segurança automáticas e suspende projetos sem atividade durante uma semana. A Vercel é uma empresa dos EUA (certificada no Data Privacy Framework) |
 | H3. Vercel Hobby e Supabase Free (como no protótipo) | 0 € | **Excluída:** o plano Hobby da Vercel só permite uso pessoal e não comercial |
 
-**Totais por mês, com IVA, sem o domínio:**
+**Totais por mês, com IVA, sem o domínio** (o domínio soma cerca de 1,59 € por mês, ver abaixo):
 
 | Combinação | Total | Cumpre o RNF19 (≤ 33 €)? |
 | --- | --- | --- |
@@ -143,7 +145,9 @@ Volume: 87 marcações por semana × 52 ÷ 12 ≈ **377 marcações por mês**. 
 | H1 + Brevo gratuito + cenário D | ≈ 40,90 € | Não |
 | H2 + Brevo gratuito + cenário B | ≈ 18,34 € (sem IVA) + 16,00 € = **≈ 34,30 €** | Não, mesmo sem o IVA da Vercel |
 
-**Proposta da equipa (a validar com o proprietário no documento 24):** alojamento H1, email pelo Brevo e cenário B, com um custo estimado de cerca de 25 € por mês com IVA, abaixo dos 33 € que paga hoje à BUK. Falta somar o domínio (por exemplo, um `.pt`), cujo preço anual não foi consultado. Se o proprietário quiser confirmação por SMS nas marcações feitas pelos barbeiros, o cenário C também cabe no RNF19, mas com pouca margem.
+**Proposta da equipa (validada pelo proprietário a 29/12/2026, documento 24):** alojamento H1, email pelo Brevo e cenário B, com um custo estimado de cerca de 25 € por mês com IVA, abaixo dos 33 € que paga hoje à BUK. **Domínio:** um `.pt` custa 15,49 € mais IVA no primeiro ano (19,05 € com IVA) e 13,39 € mais IVA nas renovações, na OVHcloud (consultado a 30/12/2026), ou seja, cerca de 1,59 € por mês com IVA; com ele, o total do cenário B fica em cerca de 26,50 €. Se o proprietário quiser confirmação por SMS nas marcações feitas pelos barbeiros, o cenário C também cabe no RNF19, mas com pouca margem.
+
+**Custo com a meta de ocupação** (acrescentado a 30/12/2026, parecer da E7). Os 377 SMS correspondem à ocupação atual (cerca de 55 %). Se a meta de 80 % for atingida, as marcações sobem na mesma proporção, para cerca de 548 por mês (377 × 80 ÷ 55). No cenário B, os SMS passam a 18,91 € sem IVA (23,25 € com IVA) e o total, com o alojamento (8,87 €) e o domínio (1,59 €), a cerca de 33,70 € com IVA, um pouco acima dos 33 € (sem IVA, cerca de 27,40 €). Se isso acontecer, as opções são: o proprietário aceitar o valor, como o RNF19 prevê; enviar o lembrete por email, e não por SMS, a quem deu email; ou negociar o preço com a Infobip com o volume real. Os números estrangeiros somam ao valor acima.
 
 **Consequências nos outros documentos** (a acertar com o Francisco):
 
@@ -158,7 +162,7 @@ Volume: 87 marcações por semana × 52 ÷ 12 ≈ **377 marcações por mês**. 
 | --- | --- | --- | --- | --- |
 | Hetzner | Servidor e base de dados (H1) | Alemanha | Centros de dados na Alemanha e na Finlândia (ISO/IEC 27001) | Confirmado na página do fornecedor; acordo de subcontratação a assinar na contratação |
 | Brevo | Email | França | Servidores em França e na Alemanha | Confirmado na página do fornecedor |
-| Infobip | SMS | Croácia (UE) | Não confirmado | A confirmar no acordo de subcontratação antes de contratar |
+| Infobip | SMS | Croácia (UE) | Centros de dados na UE por omissão; a pedido, a conta fica com os dados só na UE («EU region-locked»), o que também limita o suporte a pessoal na UE ou em países com proteção adequada | Confirmado na página de subcontratantes da Infobip (30/12/2026). Pedir a opção só UE ao abrir a conta, para cumprir o RNF04; não foi encontrado se tem custo |
 | Supabase (só em H2) | Base de dados | EUA | Região de Frankfurt (eu-central-1), à escolha | Região confirmada na documentação |
 | Vercel (só em H2) | Aplicação | EUA | Não confirmado; empresa certificada no Data Privacy Framework | A confirmar |
 | Twilio (alternativa) | SMS | EUA | Não confirmado | Não escolhido |
@@ -167,10 +171,10 @@ O texto das mensagens leva o nome do cliente, a hora e a ligação pessoal; por 
 
 ## 5. Pendências
 
-1. Confirmar com o proprietário o cenário de mensagens e o alojamento (documento 24).
+1. ~~Confirmar com o proprietário o cenário de mensagens e o alojamento~~: feito a 29/12/2026 (cenário B; manutenção do servidor delegada na equipa).
 2. Perguntar ao proprietário, ou ver no histórico da BUK, quantos clientes têm número estrangeiro e de que países.
-3. Confirmar o preço das cópias de segurança da Hetzner, o preço do domínio e se a barbearia deduz o IVA.
-4. Confirmar onde a Infobip guarda os dados e se aceita uma conta deste tamanho sem contrato anual.
+3. Confirmar o preço das cópias de segurança da Hetzner e se a barbearia deduz o IVA (o preço do domínio foi consultado a 30/12/2026).
+4. Confirmar se a opção de dados só na UE da Infobip tem custo e se aceita uma conta deste tamanho sem contrato anual (a localização foi confirmada a 30/12/2026).
 5. Atualizar o esquema da base de dados do protótipo com as diferenças da secção 1.3 (2.º semestre).
 
 ## Fontes (consultadas a 15/12/2026)
@@ -183,3 +187,5 @@ O texto das mensagens leva o nome do cliente, a hora e a ligação pessoal; por 
 - Vercel, Fair Use Guidelines (uso comercial): https://vercel.com/docs/limits/fair-use-guidelines; preços: https://vercel.com/pricing
 - Supabase, Regions: https://supabase.com/docs/guides/platform/regions; Project Pausing: https://supabase.com/docs/guides/platform/free-project-pausing; Pricing: https://supabase.com/pricing
 - Protótipo: `db/schema.sql`, `src/lib/notify.ts` e `vercel.json`, ramo `prototipo-v0`
+- Infobip, subcontratantes e localização dos dados (consultado a 30/12/2026): https://www.infobip.com/policies/processors
+- OVHcloud, nomes de domínio .pt (consultado a 30/12/2026): https://www.ovhcloud.com/pt/domains/tld/pt/
