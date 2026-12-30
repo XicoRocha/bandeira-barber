@@ -26,6 +26,7 @@ Papéis: **cliente** (sem conta), **barbeiro** (com conta, vê e altera só a su
 | RF07 | O sistema deve permitir cancelar uma marcação futura a partir da ligação pessoal, libertando de imediato a hora e mostrando a alteração na agenda do barbeiro. | US05 | M |
 | RF08 | O sistema deve permitir reagendar uma marcação futura para outra hora livre a partir da ligação pessoal, libertar a hora antiga, enviar uma nova confirmação e registar a alteração como reagendamento. | US06 | M |
 | RF09 | O sistema deve permitir ao proprietário definir um limite de horas antes da marcação a partir do qual o cliente já não pode cancelar nem reagendar online, mostrando nesse caso o telefone da barbearia. | US07 | S |
+| RF32 | O sistema deve permitir, na confirmação e na ligação pessoal, adicionar a marcação ao calendário do cliente, com um ficheiro de calendário (.ics) que abre no Google Calendar e no calendário do iPhone, com o serviço, o barbeiro, a hora e a morada (acrescentado a 30/12/2026, validação do proprietário). | US29 | S |
 
 ### Confirmação e lembretes (EP3)
 
@@ -111,14 +112,14 @@ Notas:
 | Prioridade | Requisitos | Total |
 | --- | --- | --- |
 | Must | RF01–RF08, RF10–RF12, RF14–RF16, RF18–RF23, RF29, RF31 | 22 |
-| Should | RF09, RF13, RF17, RF24–RF28 | 8 |
+| Should | RF09, RF13, RF17, RF24–RF28, RF32 | 9 |
 | Could | RF30 | 1 |
-| **Total** | | **31** |
+| **Total** | | **32** |
 
 Todas as User Stories do documento 16 (US01 a US27) têm pelo menos um requisito; RF26 acrescenta um indicador para medir as hipóteses H1 e H3 do documento 14.
 
 ## 4. Validação com o Product Owner
 
-Os requisitos derivam das User Stories (documento 16), que detalham os épicos validados pelo proprietário a 9/12/2026 (documento 15). Os requisitos em si e a fórmula da taxa de ocupação ainda não foram apresentados ao proprietário: ficam para a estimativa e priorização (documento 24, entrega E8).
+Os requisitos derivam das User Stories (documento 16), que detalham os épicos validados pelo proprietário a 9/12/2026 (documento 15). A 29/12/2026 o proprietário validou por WhatsApp o resumo do que a aplicação faz, a meta e o cenário de mensagens, e pediu o RF32 ([registo](../entrevistas/2026-12-29-P1-validacao.md)). Os requisitos um a um e a fórmula da taxa de ocupação não lhe foram apresentados, por serem técnicos; a fórmula é verificada com ele quando houver dados da nova aplicação.
 
 Até lá, a taxa de ocupação de referência é a do relatório da BUK (55,29 % em outubro de 2026), que é verificável. A fórmula da secção 2 é uma proposta da equipa e pode mudar depois dessa validação.

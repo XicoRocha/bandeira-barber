@@ -22,6 +22,7 @@ Papéis usados: **cliente**, **barbeiro** (inclui o proprietário quando corta) 
 | US05 | Como cliente, quero cancelar a marcação a partir de uma ligação na confirmação e no lembrete, para não ter de procurar o email nem telefonar. | **Dada** uma marcação futura, **quando** abro a minha ligação e confirmo o cancelamento, **então** a marcação fica cancelada, a hora fica logo livre para outros clientes e o barbeiro vê a alteração na agenda. **Dada** uma marcação que já passou, **então** a ligação mostra que já não é possível alterar e indica o telefone da barbearia. | M | C1, P1 |
 | US06 | Como cliente, quero reagendar para outra hora a partir da mesma ligação, para mudar o corte sem o perder. | **Dada** uma marcação futura, **quando** escolho uma nova hora livre e confirmo, **então** a marcação passa para a nova hora, a hora antiga fica livre e recebo uma nova confirmação. O sistema regista a alteração como reagendamento, e não como cancelamento. | M | P1 («praticidade na hora de mudar e reagendar») |
 | US07 | Como proprietário, quero definir até quantas horas antes o cliente pode cancelar ou reagendar online, para ter tempo de voltar a ocupar a vaga. | **Dado** um limite de X horas, **quando** um cliente tenta cancelar ou reagendar a menos de X horas da marcação, **então** vê uma mensagem com o telefone da barbearia e a marcação não muda. **Dado** que não há limite definido, **então** pode alterar até à hora da marcação. | S | P1 (hoje não tem regra, «só peço que sejam feitos com antecedência») |
+| US29 | Como cliente, quero adicionar a marcação ao meu calendário (Google ou iPhone), para não me esquecer dela. | **Dada** uma marcação criada, **quando** escolho «Adicionar ao calendário» na confirmação ou na ligação pessoal, **então** o evento fica no meu calendário com o serviço, o barbeiro, a hora e a morada. | S | P1, validação de 29/12/2026 («depois dá para os clientes adicionarem a marcação ao calendário Google?») |
 
 US07 é Should, e não Must como o épico, porque o proprietário não tem hoje regra de cancelamento.
 
@@ -107,7 +108,7 @@ INVEST: independente, negociável, valiosa, estimável, pequena e testável.
 | Épico | User Stories | Must | Should | Could |
 | --- | --- | --- | --- | --- |
 | EP1 | US01–US04 | 4 | 0 | 0 |
-| EP2 | US05–US07 | 2 | 1 | 0 |
+| EP2 | US05–US07, US29 | 2 | 2 | 0 |
 | EP3 | US08–US11 | 3 | 1 | 0 |
 | EP4 | US12–US15 | 3 | 1 | 0 |
 | EP5 | US16–US18, US28 | 4 | 0 | 0 |
@@ -115,8 +116,8 @@ INVEST: independente, negociável, valiosa, estimável, pequena e testável.
 | EP7 | US21–US23 | 1 | 2 | 0 |
 | EP8 | US24–US26 | 1 | 2 | 0 |
 | EP9 | US27 | 0 | 0 | 1 |
-| **Total** | **28** | **20** | **7** | **1** |
+| **Total** | **29** | **20** | **8** | **1** |
 
 ## Validação com o Product Owner
 
-As prioridades dos épicos foram validadas pelo proprietário a 9/12/2026 (documento 15). As User Stories e as exceções de prioridade (US07, US11, US15, US22, US23 e US26) são apresentadas ao proprietário na estimativa e priorização (documento 24). A validação vai ser feita presencialmente, na barbearia, quando os artefactos estiverem prontos e antes do documento 24: um elemento da equipa mostra-os ao proprietário e regista o que ele confirmar ou pedir para mudar.
+As prioridades dos épicos foram validadas pelo proprietário a 9/12/2026 (documento 15). As User Stories e as exceções de prioridade (US07, US11, US15, US22, US23 e US26) foram apresentadas ao proprietário por WhatsApp, em linguagem simples, com os wireframes. A 29/12/2026 ele concordou e pediu que os clientes possam adicionar a marcação ao calendário, o que deu origem à US29 ([registo](../entrevistas/2026-12-29-P1-validacao.md)).

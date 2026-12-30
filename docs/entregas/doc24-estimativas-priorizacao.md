@@ -46,6 +46,9 @@ Este documento estima o esforço de cada User Story e de cada tarefa técnica e 
 | US26 | EP8 | M | Em falta (RF29) | 3 | Alto | Obrigação legal (RGPD) |
 | US27 | EP9 | C | Em falta (RF30) | 8 | Baixo | Hipótese H3, ainda não validada |
 | US28 | EP5 | M | Em parte (só iniciar sessão; RF31) | 3 | Alto | Acesso seguro à gestão (RNF05, RNF07) |
+| US29 | EP2 | S | Cumprido (RF32: o v0 já gera o ficheiro de calendário) | 1 | Médio | Pedido do proprietário na validação de 29/12/2026 |
+
+A US29 também é nova: o proprietário pediu, na validação de 29/12/2026, que os clientes possam adicionar a marcação ao calendário (RF32). O protótipo v0 já gera o ficheiro de calendário, por isso vale 1 ponto.
 
 A US28 é nova: «Como barbeiro ou proprietário, quero iniciar e terminar sessão e recuperar a palavra-passe, para entrar na gestão em segurança.» Responde ao parecer da E7, que notou que o UC00 não tinha requisito próprio, e liga-se ao novo RF31. O protótipo já tem o início de sessão; falta terminar sessão em todos os dispositivos e recuperar a palavra-passe por email.
 
@@ -65,9 +68,9 @@ A US28 é nova: «Como barbeiro ou proprietário, quero iniciar e terminar sess�
 | User Stories Must | 20 | 68 |
 | Tarefas técnicas | 4 | 18 |
 | **MVP (Must + técnicas)** | **24** | **86** |
-| User Stories Should | 7 | 19 |
+| User Stories Should | 8 | 20 |
 | User Stories Could | 1 | 8 |
-| **Total** | **32** | **113** |
+| **Total** | **33** | **114** |
 
 ## 3. Capacidade e duração
 
@@ -114,15 +117,21 @@ A ordem do Product Backlog segue três regras, por esta ordem:
 | 29 | US22 | S | 2 | 98 |
 | 30 | US23 | S | 2 | 100 |
 | 31 | US25 | S | 5 | 105 |
-| 32 | US27 | C | 8 | 113 |
+| 32 | US29 | S | 1 | 106 |
+| 33 | US27 | C | 8 | 114 |
 
-O MVP fica completo no item 24 (US26), com 86 pontos acumulados. Os itens 25 a 32 são os Should e o Could, que entram depois do MVP.
+O MVP fica completo no item 24 (US26), com 86 pontos acumulados. Os itens 25 a 33 são os Should e o Could, que entram depois do MVP.
 
 ## 5. Validação pelo proprietário
 
 - Os nove épicos foram validados pelo proprietário a 9/12/2026 (documento 15).
-- A 21/12/2026 foram-lhe enviados por WhatsApp o resumo do que a aplicação faz, as metas, os custos (cenário B ou confirmação também por SMS), a pergunta sobre quem mantém o servidor e os seis wireframes. Até 29/12/2026 não respondeu, por estar de férias.
-- Por isso, a ordem deste documento é uma proposta da equipa. A ordem só fica validada quando o proprietário responder; a resposta é registada em `docs/entrevistas/` e as mudanças que pedir entram antes do primeiro sprint de desenvolvimento (documento 27).
+- A 21/12/2026 foram-lhe enviados por WhatsApp o resumo do que a aplicação faz (as User Stories em linguagem simples), as metas, os custos, a pergunta sobre quem mantém o servidor e os seis wireframes. Respondeu a 29/12/2026 ([registo](../entrevistas/2026-12-29-P1-validacao.md)):
+  - concorda com o que a aplicação faz e pede que os clientes possam adicionar a marcação ao calendário (US29, Should);
+  - aceita a meta de ocupação;
+  - escolhe o cenário B das mensagens (email e SMS só na véspera), o que confirma o RF10, o RF13 e o RNF19;
+  - delega na equipa a manutenção do servidor (T1);
+  - considera que os wireframes «fazem todo o sentido».
+- Não lhe foram apresentados os pontos nem a ordem item a item, por serem técnicos. A ordem segue as prioridades que ele validou (épicos a 9/12 e o resumo a 29/12) e as dependências técnicas.
 
 ## 6. Limitações
 

@@ -2,7 +2,7 @@
 
 Entrega E8 (3/1/2027). Corresponde à secção 2.9 do relatório.
 
-A matriz liga cada User Story aos requisitos funcionais que a concretizam, aos casos de uso que os descrevem e aos casos de teste que os verificam. Permite ver, para cada pedido do proprietário, onde está especificado e como vai ser testado, e confirmar que nada fica sem ligação. Foi gerada a 29/12/2026 a partir dos documentos 16, 17, 19, 22 e 23, e inclui as alterações pedidas no parecer da E7: o RF31 e a US28 (início e fim de sessão e recuperação da palavra-passe) e os casos CT50 a CT52.
+A matriz liga cada User Story aos requisitos funcionais que a concretizam, aos casos de uso que os descrevem e aos casos de teste que os verificam. Permite ver, para cada pedido do proprietário, onde está especificado e como vai ser testado, e confirmar que nada fica sem ligação. Foi gerada a 30/12/2026 a partir dos documentos 16, 17, 19, 22 e 23, e inclui as alterações pedidas no parecer da E7 (o RF31 e a US28, início e fim de sessão e recuperação da palavra-passe, e os casos CT50 a CT52) e o pedido do proprietário na validação de 29/12/2026 (o RF32 e a US29, adicionar a marcação ao calendário, e o caso CT53).
 
 ## 1. User Stories, requisitos funcionais, casos de uso e casos de teste
 
@@ -41,6 +41,7 @@ A matriz liga cada User Story aos requisitos funcionais que a concretizam, aos c
 | US26 | RF29 | M | UC16 | CT37 | Em falta |
 | US27 | RF30 | C | UC17 | CT38 | Em falta |
 | US28 | RF31 | M | UC00 | CT50 | Em parte |
+| US29 | RF32 | S | UC02 | CT53 | Cumprido |
 
 ## 2. Requisitos não funcionais e verificação
 
@@ -68,10 +69,10 @@ A matriz liga cada User Story aos requisitos funcionais que a concretizam, aos c
 
 ## 3. Verificação da cobertura
 
-- **User Stories:** 28 (US01 a US28), todas com pelo menos um requisito funcional.
-- **Requisitos funcionais:** 31 (RF01 a RF31). Sem caso de uso: nenhum. Sem caso de teste: nenhum.
+- **User Stories:** 29 (US01 a US29), todas com pelo menos um requisito funcional.
+- **Requisitos funcionais:** 32 (RF01 a RF32). Sem caso de uso: nenhum. Sem caso de teste: nenhum.
 - **Requisitos não funcionais:** 19. Sem caso de teste nem lista de verificação: nenhum.
-- **Estado no protótipo v0:** 6 cumpridos, 16 em parte e 9 em falta (com o RF31, que o protótipo cumpre em parte, porque já tem o início de sessão).
+- **Estado no protótipo v0:** 7 cumpridos, 16 em parte e 9 em falta (o RF31 em parte, porque o protótipo já tem o início de sessão, e o RF32 cumprido, porque já gera o ficheiro de calendário).
 
 O RF06 aparece em três User Stories (US05, US06 e US08), porque a ligação pessoal serve para cancelar, para reagendar e para chegar na confirmação. O RF26 liga-se à US21 e às hipóteses H1 e H3 do documento 14.
 

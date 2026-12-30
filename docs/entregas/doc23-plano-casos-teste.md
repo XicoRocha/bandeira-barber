@@ -2,7 +2,7 @@
 
 Entrega E7 (20/12/2026). Corresponde à secção 4.4 do relatório.
 
-Este documento define como o MVP vai ser verificado: o que se testa, em que níveis, com que dados e em que condições se dá uma funcionalidade por aceite. Os casos de teste partem dos critérios de aceitação das User Stories (documento 16) e dos requisitos (documentos 17 e 18). Há pelo menos um caso por requisito funcional (RF01 a RF31) e um caso ou uma lista de verificação por requisito não funcional (RNF01 a RNF19).
+Este documento define como o MVP vai ser verificado: o que se testa, em que níveis, com que dados e em que condições se dá uma funcionalidade por aceite. Os casos de teste partem dos critérios de aceitação das User Stories (documento 16) e dos requisitos (documentos 17 e 18). Há pelo menos um caso por requisito funcional (RF01 a RF32) e um caso ou uma lista de verificação por requisito não funcional (RNF01 a RNF19).
 
 Nesta fase de planeamento os casos não são executados. São executados no desenvolvimento, em cada sprint, e são condição da Definition of Done das User Stories (documento 20, ponto 3.4). A coluna «v0» indica o que se espera do protótipo pré-existente, segundo a comparação do documento 22: serve para saber à partida que casos vão falhar.
 
@@ -148,6 +148,7 @@ Dados da semana de teste (11 a 17/01/2027, sem folgas nem bloqueios): minutos di
 | CT50 | RF31 (US28), RNF05 | M | Sistema | **Dada** a conta de B1, **quando** entra com a palavra-passe certa, **então** vê a sua agenda; com a errada, não entra. **Quando** pede para recuperar a palavra-passe, **então** recebe por email uma ligação que funciona uma só vez e deixa de funcionar ao fim de 1 hora. **Quando** termina sessão, **então** a sessão deixa de funcionar também noutro separador. | Em parte (sem recuperação) |
 | CT51 | RF02 (US02) | M | Unitário | **Dado** o passo de 15 minutos e o bloco 09:30–13:00, **quando** o cliente pede as horas de «Corte» (30 min) sem marcações, **então** as horas são 09:30, 09:45, 10:00, … até 12:30. **Com** o passo de 30 minutos, **então** são 09:30, 10:00, … até 12:30. | Passa |
 | CT52 | RF17 (US15) | S | Sistema | **Dada** uma marcação de B1 às 15:00 e um pedido do cliente por telefone, **quando** B1 a muda para as 17:00, **então** as 15:00 ficam livres, o cliente recebe a nova hora e a semana tem mais um reagendamento e nenhum cancelamento a mais. | Falha |
+| CT53 | RF32 (US29) | S | Sistema | **Dada** uma marcação criada, **quando** o cliente escolhe «Adicionar ao calendário» na confirmação ou na ligação pessoal, **então** descarrega um ficheiro .ics que, aberto no Google Calendar e no calendário do iPhone, cria o evento com o serviço, o barbeiro, a morada e a hora certa (hora de Lisboa). | Passa |
 
 ## 5. Casos de teste dos requisitos não funcionais
 
@@ -178,13 +179,13 @@ O RNF06 é verificado em CT08 e CT10, o RNF09 em CT07 e o RNF15 em CT28.
 
 | | Casos | Requisitos cobertos |
 | --- | --- | --- |
-| Requisitos funcionais | 41 (CT01–CT38 e CT50–CT52) | RF01–RF31, todos com pelo menos um caso |
+| Requisitos funcionais | 42 (CT01–CT38 e CT50–CT53) | RF01–RF32, todos com pelo menos um caso |
 | Requisitos não funcionais | 11 (CT39–CT49) e 3 listas | RNF01–RNF19, todos |
-| **Total** | **52** | |
+| **Total** | **53** | |
 
 | Resultado esperado no v0 (casos dos RF) | Casos |
 | --- | --- |
-| Passa | 10 |
+| Passa | 11 |
 | Em parte | 14 |
 | Falha | 17 |
 

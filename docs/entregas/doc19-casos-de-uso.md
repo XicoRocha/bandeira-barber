@@ -2,7 +2,7 @@
 
 Entrega E6 (13/12/2026). Corresponde à secção 2.8 do relatório (diagrama e lista) e ao Anexo B (especificação).
 
-Os casos de uso agrupam os requisitos funcionais do documento 17 em interações completas entre um ator e o sistema. Todos os requisitos (RF01 a RF31) estão cobertos por pelo menos um caso de uso (secção 3). A prioridade de cada caso de uso é a mais alta dos requisitos que cobre.
+Os casos de uso agrupam os requisitos funcionais do documento 17 em interações completas entre um ator e o sistema. Todos os requisitos (RF01 a RF32) estão cobertos por pelo menos um caso de uso (secção 3). A prioridade de cada caso de uso é a mais alta dos requisitos que cobre.
 
 ## 1. Atores
 
@@ -28,7 +28,7 @@ Todos os casos de uso do barbeiro e do proprietário exigem sessão iniciada (UC
 | --- | --- | --- | --- | --- |
 | UC00 | Iniciar sessão | Barbeiro, proprietário | RF20, RF31; RNF05 | M |
 | UC01 | Consultar serviços e horas livres | Cliente (incluído em UC02 e UC04) | RF01, RF02, RF03 | M |
-| UC02 | Marcar online | Cliente | RF04, RF05, RF06 | M |
+| UC02 | Marcar online | Cliente | RF04, RF05, RF06, RF32 | M |
 | UC03 | Cancelar marcação | Cliente | RF07, RF09 | M |
 | UC04 | Reagendar marcação | Cliente | RF08, RF09 | M |
 | UC05 | Enviar confirmação e lembretes | Temporizador | RF10, RF12, RF13 | M |
@@ -45,7 +45,7 @@ Todos os casos de uso do barbeiro e do proprietário exigem sessão iniciada (UC
 | UC16 | Apagar dados de cliente | Proprietário | RF28, RF29 | M |
 | UC17 | Entrar em lista de espera | Cliente | RF30 | C |
 
-Cobertura: RF01 a RF31 aparecem todos na coluna «Requisitos». A matriz de rastreabilidade completa (User Story → requisito → caso de uso → caso de teste) é o documento 26.
+Cobertura: RF01 a RF32 aparecem todos na coluna «Requisitos». A matriz de rastreabilidade completa (User Story → requisito → caso de uso → caso de teste) é o documento 26.
 
 ## 4. Especificação dos casos de uso principais
 

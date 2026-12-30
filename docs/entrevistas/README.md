@@ -14,6 +14,10 @@ A conversa de 17 de novembro de 2026 com o proprietário foi presencial e não f
 
 A 14 de dezembro de 2026 o proprietário respondeu a três perguntas e enviou os ficheiros de outubro e novembro exportados da BUK: ver [2026-12-14-P1-respostas.md](2026-12-14-P1-respostas.md) e a pasta [buk/](buk/).
 
+## Validação de 29/12/2026
+
+A 29 de dezembro de 2026 o proprietário validou por WhatsApp o resumo do que a aplicação faz, a meta, o cenário de mensagens e os wireframes, e pediu que os clientes possam adicionar a marcação ao calendário: ver [2026-12-29-P1-validacao.md](2026-12-29-P1-validacao.md).
+
 ## Participantes
 
 | Código | Papel | Relação com a equipa |
