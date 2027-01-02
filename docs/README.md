@@ -28,10 +28,10 @@ O relatório de cada entrega fica em [`relatorio/`](relatorio/).
 | 21 | Modelo de domínio, arquitetura e tecnologias | E7 | 20 dez 2026 | 3.1–3.3, 4.1 | [`entregas/doc21-modelo-dominio-arquitetura-tecnologias.md`](entregas/doc21-modelo-dominio-arquitetura-tecnologias.md) |
 | 22 | Wireframes ou protótipo | E7 | 20 dez 2026 | 4.3 | [`entregas/doc22-wireframes-prototipo.md`](entregas/doc22-wireframes-prototipo.md) |
 | 23 | Plano e casos de teste | E7 | 20 dez 2026 | 4.4, Anexo C | [`entregas/doc23-plano-casos-teste.md`](entregas/doc23-plano-casos-teste.md) |
-| 24 | Estimativas e priorização | E8 | 3 jan 2027 | 3.4 | — |
-| 25 | Registo de riscos v2 | E8 | 3 jan 2027 | 3.5 | — |
-| 26 | Matriz de rastreabilidade | E8 | 3 jan 2027 | 2.9 | — |
-| 27 | Roadmap e Sprint Backlog | E8 | 3 jan 2027 | 5 | — |
+| 24 | Estimativas e priorização | E8 | 3 jan 2027 | 3.4 | [`entregas/doc24-estimativas-priorizacao.md`](entregas/doc24-estimativas-priorizacao.md) |
+| 25 | Registo de riscos v2 | E8 | 3 jan 2027 | 3.5 | [`entregas/doc25-registo-riscos.md`](entregas/doc25-registo-riscos.md) |
+| 26 | Matriz de rastreabilidade | E8 | 3 jan 2027 | 2.9 | [`entregas/doc26-matriz-rastreabilidade.md`](entregas/doc26-matriz-rastreabilidade.md) |
+| 27 | Roadmap e Sprint Backlog | E8 | 3 jan 2027 | 5 | [`entregas/doc27-roadmap-sprint-backlog.md`](entregas/doc27-roadmap-sprint-backlog.md) |
 | 28 | Documento de Planeamento consolidado | E8 | 3 jan 2027 | Todo o relatório | `relatorio/` |
 
 \* A entrega E5 (prazo inicial: 6 de dezembro de 2026) foi entregue com a E6, a 13 de dezembro, por acordo com o orientador. O relatório das duas entregas é `relatorio/E5E6-especificacao.pdf`. O relatório da E7 é `relatorio/E7-analise-desenho.pdf`.
