@@ -44,7 +44,7 @@ O que falta coincide com a lacuna identificada na secção 2.3:
 | RF01 | M | Cumprido | Página inicial e passo 1 da marcação mostram os serviços ativos com nome, duração e preço (Figuras 1 e 2). | `src/app/page.tsx`, `src/app/marcar/` |
 | RF02 | M | Cumprido | Horas livres calculadas pela duração do serviço, pelo horário do barbeiro, por folgas e bloqueios e pelas marcações ativas. | `src/lib/availability.ts` |
 | RF03 | M | Cumprido | Opção «Tanto faz — o primeiro disponível»; atribui ao barbeiro livre com menos marcações nesse dia (Figura 3). | `src/lib/booking.ts` |
-| RF04 | M | Em parte | Marca só com nome e telemóvel, sem conta, e mostra o resumo, e aceita números estrangeiros em formato internacional. Mas também aceita números fixos portugueses (começados por 2), que não recebem SMS. Pede ainda um email opcional. | `src/lib/booking.ts` (`normalizePhone`) |
+| RF04 | M | Em parte | Marca só com nome e telemóvel, sem conta, mostra o resumo e aceita números estrangeiros em formato internacional. Mas também aceita números fixos portugueses (começados por 2), que não recebem SMS. Pede ainda um email opcional. | `src/lib/booking.ts` (`normalizePhone`) |
 | RF05 | M | Cumprido | Restrição na base de dados impede sobreposições mesmo com pedidos ao mesmo tempo; o cliente vê «Esse horário acabou de ser ocupado». | `db/schema.sql` (`no_overlap`), `src/lib/booking.ts` |
 | RF06 | M | Em parte | Cada marcação tem uma ligação pessoal para a consultar e cancelar (Figura 4); falta reagendar. | `src/app/m/[token]/` |
 | RF07 | M | Cumprido | Cancelar pela ligação liberta a hora de imediato e a marcação aparece como cancelada na agenda. | `src/app/m/[token]/actions.ts` |
@@ -110,23 +110,22 @@ Os RF14, RF15, RF16, RF17, RF19 e RF20 não precisam de ecrãs novos. São alter
 - o bloqueio passa a listar as marcações afetadas;
 - as contas de barbeiro passam a poder ser desativadas.
 
-O RF30 (Could) fica sem wireframe até à priorização do documento 24.
+O RF30 (Could) foi priorizado no documento 24 como o último item do Product Backlog (sprint D9 do documento 27); o wireframe é feito antes desse sprint.
 
 ## 5. O que muda no protótipo
 
-1. **Base do desenvolvimento.** Os 6 requisitos cumpridos mantêm-se. Os 15 em parte e os 9 em falta passam a itens do quadro, cada um ligado ao seu requisito, pela ordem de prioridade do documento 24.
-2. **Fórmula da ocupação.** O protótipo calcula a ocupação só com as marcações já realizadas e não conta as faltas. O documento 17 conta todas as marcações não canceladas (concluídas, faltas e por realizar). Por isso, com os mesmos dados fictícios, o protótipo mostra 66 % para os últimos 30 dias (Figura 7). O cálculo passa a seguir o documento 17, depois de validada a fórmula com o proprietário.
-3. **Lembretes e custo.** O protótipo envia sempre SMS na confirmação, no lembrete e no cancelamento. Para não ultrapassar os 33 €/mês do RNF19, a escolha dos canais (RF13) e o número de SMS por marcação ficam decididos no documento 21.
+1. **Base do desenvolvimento.** Os 7 requisitos cumpridos mantêm-se. Os 16 em parte e os 9 em falta (contagem com o RF31 e o RF32) passam a itens do quadro, cada um ligado ao seu requisito, pela ordem de prioridade do documento 24.
+2. **Fórmula da ocupação.** O protótipo calcula a ocupação só com as marcações já realizadas e não conta as faltas. O documento 17 conta todas as marcações não canceladas (concluídas, faltas e por realizar). Por isso, com os mesmos dados fictícios, o protótipo mostra 66 % para os últimos 30 dias (Figura 7). O cálculo passa a seguir o documento 17.
+3. **Lembretes e custo.** O protótipo envia sempre SMS na confirmação, no lembrete e no cancelamento. Para não ultrapassar os 33 €/mês do RNF19, a escolha dos canais (RF13) e o número de SMS por marcação foram decididos no documento 21: cenário B, escolhido pelo proprietário a 29/12/2026.
 4. **O que o protótipo tem e não está nos requisitos:**
    - faturação e valor médio por cliente;
    - mapa de procura por dia e hora;
    - lista de clientes que deixaram de vir;
-   - ficheiro para adicionar ao calendário;
    - limite de 3 marcações futuras por número;
    - campo escondido contra pedidos automáticos.
 
-   Nenhuma destas funções saiu do levantamento com o proprietário. As duas últimas protegem contra abusos e ficam, adaptadas ao RNF08 do documento 18 (limite por hora em vez de 3 marcações futuras). As outras ficam fora do MVP até o proprietário as pedir.
+   Nenhuma destas funções saiu do levantamento com o proprietário. As duas últimas protegem contra abusos e ficam, adaptadas ao RNF08 do documento 18 (limite por hora em vez de 3 marcações futuras). As outras ficam fora do MVP até o proprietário as pedir. O ficheiro para adicionar ao calendário, que estava nesta lista, passou a requisito (RF32), a pedido do proprietário a 29/12/2026.
 
 ## 6. Validação
 
-Os wireframes ainda não foram vistos pelo proprietário. Vão ser mostrados ao proprietário presencialmente, na barbearia, junto com as User Stories, os requisitos e as metas, antes do documento 24 (E8). A 14/12/2026 o proprietário confirmou que tem clientes com números estrangeiros; o RF04 foi revisto para os aceitar ([registo](../entrevistas/2026-12-14-P1-respostas.md)).
+Os wireframes foram enviados ao proprietário por WhatsApp a 21/12/2026, com o resumo das User Stories, as metas e os custos, e ele respondeu a 29/12/2026 que «fazem todo o sentido» ([registo](../entrevistas/2026-12-29-P1-validacao.md)). Não houve sessão presencial. A 14/12/2026 o proprietário confirmou que tem clientes com números estrangeiros; o RF04 foi revisto para os aceitar ([registo](../entrevistas/2026-12-14-P1-respostas.md)).

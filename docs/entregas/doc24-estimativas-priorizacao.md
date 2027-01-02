@@ -2,6 +2,8 @@
 
 Entrega E8 (3/1/2027). Corresponde à secção 3.4 do relatório.
 
+Revisão de 2/1/2027, depois da revisão de João Mouta: o T3 passa para antes da US08, porque a confirmação por email precisa da ligação ao fornecedor; a US02 passa de 2 para 1 ponto, porque o protótipo já tem o passo das horas (configurável, 15 minutos por omissão).
+
 Este documento estima o esforço de cada User Story e de cada tarefa técnica e ordena o Product Backlog para o desenvolvimento do MVP. O desenvolvimento não faz parte desta unidade curricular: como os dois elementos fazem estágio no 2.º semestre, o projeto fica pelo planeamento, como definiu o orientador. A equipa pretende desenvolver o MVP para o proprietário fora da unidade curricular, em paralelo com o estágio, e as estimativas servem para planear esse trabalho (documento 27) e para o proprietário saber o seu tamanho. A ordem resulta da prioridade MoSCoW (documento 16), do valor para o proprietário e para as metas (documento 14) e das dependências entre itens. A divisão em sprints está no documento 27.
 
 ## 1. Método de estimativa
@@ -19,7 +21,7 @@ Este documento estima o esforço de cada User Story e de cada tarefa técnica e 
 | US | Épico | Prior. | Estado no v0 (doc. 22) | Pontos | Valor | Porquê |
 | --- | --- | --- | --- | --- | --- | --- |
 | US01 | EP1 | M | Cumprido (RF01) | 1 | Alto | Base da marcação online (H2) |
-| US02 | EP1 | M | Cumprido (RF02, RF03); falta o passo das horas | 2 | Alto | Base da marcação online (H2) |
+| US02 | EP1 | M | Cumprido (RF02, RF03, com o passo configurável de 15 minutos) | 1 | Alto | Base da marcação online (H2) |
 | US03 | EP1 | M | Em parte (RF04: aceita números fixos) | 2 | Alto | Marcar sem conta (H2) |
 | US04 | EP1 | M | Cumprido (RF05) | 1 | Alto | Sem marcações duplicadas (RNF09) |
 | US05 | EP2 | M | Em parte (RF06) e cumprido (RF07) | 2 | Alto | Cancelar sem procurar o email (H1) |
@@ -65,23 +67,23 @@ A US28 é nova: «Como barbeiro ou proprietário, quero iniciar e terminar sess�
 
 | Grupo | Itens | Pontos |
 | --- | --- | --- |
-| User Stories Must | 20 | 68 |
+| User Stories Must | 20 | 67 |
 | Tarefas técnicas | 4 | 18 |
-| **MVP (Must + técnicas)** | **24** | **86** |
+| **MVP (Must + técnicas)** | **24** | **85** |
 | User Stories Should | 8 | 20 |
 | User Stories Could | 1 | 8 |
-| **Total** | **33** | **114** |
+| **Total** | **33** | **113** |
 
 ## 3. Capacidade e duração
 
-A velocidade ainda não é conhecida, porque nenhum sprint de desenvolvimento foi feito. Como hipótese, com os dois elementos a cerca de 8 horas por semana cada um, em paralelo com o estágio, e sprints de 2 semanas, são entregues entre 12 e 16 pontos por sprint. Com essa hipótese, o MVP (86 pontos) precisa de 6 a 8 sprints, ou seja, 12 a 16 semanas. A velocidade real é medida no primeiro sprint e a previsão é refeita em cada Sprint Review (documento 27).
+A velocidade ainda não é conhecida, porque nenhum sprint de desenvolvimento foi feito. Como hipótese, com os dois elementos a cerca de 8 horas por semana cada um, em paralelo com o estágio, e sprints de 2 semanas, são entregues entre 12 e 16 pontos por sprint. Com essa hipótese, o MVP (85 pontos) precisa de 6 a 8 sprints, ou seja, 12 a 16 semanas. A velocidade real é medida no primeiro sprint e a previsão é refeita em cada Sprint Review (documento 27).
 
 ## 4. Priorização
 
 A ordem do Product Backlog segue três regras, por esta ordem:
 
 1. **MoSCoW.** Todos os itens Must vêm antes dos Should, e estes antes do Could. As exceções de prioridade estão justificadas no documento 16.
-2. **Dependências.** Um item só entra depois daqueles de que depende. O servidor, os testes automáticos e o esquema (T1, T4, T2) vêm primeiro; o início de sessão e as contas (US28, US18) vêm antes da gestão; os serviços e os horários (US16, US17) vêm antes das horas livres (US02); a fila de mensagens (T3) vem antes dos lembretes (US10).
+2. **Dependências.** Um item só entra depois daqueles de que depende. O servidor, os testes automáticos e o esquema (T1, T4, T2) vêm primeiro; o início de sessão e as contas (US28, US18) vêm antes da gestão; os serviços e os horários (US16, US17) vêm antes das horas livres (US02); a fila de mensagens e a ligação aos fornecedores (T3) vêm antes da confirmação (US08) e dos lembretes (US10).
 3. **Valor.** Entre itens do mesmo nível e sem dependências, vem primeiro o de maior valor para o proprietário e para as metas de ocupação e cancelamentos (hipóteses H1 a H4 do documento 14).
 
 | Ordem | Item | Prior. | Pontos | Acumulado |
@@ -94,33 +96,33 @@ A ordem do Product Backlog segue três regras, por esta ordem:
 | 6 | US16 | M | 1 | 20 |
 | 7 | US17 | M | 2 | 22 |
 | 8 | US01 | M | 1 | 23 |
-| 9 | US02 | M | 2 | 25 |
-| 10 | US03 | M | 2 | 27 |
-| 11 | US04 | M | 1 | 28 |
-| 12 | US05 | M | 2 | 30 |
-| 13 | US08 | M | 3 | 33 |
-| 14 | T3 | Técnica | 5 | 38 |
-| 15 | US12 | M | 2 | 40 |
-| 16 | US13 | M | 2 | 42 |
-| 17 | US14 | M | 2 | 44 |
-| 18 | US06 | M | 5 | 49 |
-| 19 | US10 | M | 8 | 57 |
-| 20 | US09 | M | 8 | 65 |
-| 21 | US19 | M | 8 | 73 |
-| 22 | US20 | M | 2 | 75 |
-| 23 | US21 | M | 8 | 83 |
-| 24 | US26 | M | 3 | 86 |
-| 25 | US11 | S | 3 | 89 |
-| 26 | US07 | S | 2 | 91 |
-| 27 | US15 | S | 3 | 94 |
-| 28 | US24 | S | 2 | 96 |
-| 29 | US22 | S | 2 | 98 |
-| 30 | US23 | S | 2 | 100 |
-| 31 | US25 | S | 5 | 105 |
-| 32 | US29 | S | 1 | 106 |
-| 33 | US27 | C | 8 | 114 |
+| 9 | US02 | M | 1 | 24 |
+| 10 | US03 | M | 2 | 26 |
+| 11 | US04 | M | 1 | 27 |
+| 12 | US05 | M | 2 | 29 |
+| 13 | T3 | Técnica | 5 | 34 |
+| 14 | US08 | M | 3 | 37 |
+| 15 | US12 | M | 2 | 39 |
+| 16 | US13 | M | 2 | 41 |
+| 17 | US14 | M | 2 | 43 |
+| 18 | US06 | M | 5 | 48 |
+| 19 | US10 | M | 8 | 56 |
+| 20 | US09 | M | 8 | 64 |
+| 21 | US19 | M | 8 | 72 |
+| 22 | US20 | M | 2 | 74 |
+| 23 | US21 | M | 8 | 82 |
+| 24 | US26 | M | 3 | 85 |
+| 25 | US11 | S | 3 | 88 |
+| 26 | US07 | S | 2 | 90 |
+| 27 | US15 | S | 3 | 93 |
+| 28 | US24 | S | 2 | 95 |
+| 29 | US22 | S | 2 | 97 |
+| 30 | US23 | S | 2 | 99 |
+| 31 | US25 | S | 5 | 104 |
+| 32 | US29 | S | 1 | 105 |
+| 33 | US27 | C | 8 | 113 |
 
-O MVP fica completo no item 24 (US26), com 86 pontos acumulados. Os itens 25 a 33 são os Should e o Could, que entram depois do MVP.
+O MVP fica completo no item 24 (US26), com 85 pontos acumulados. Os itens 25 a 33 são os Should e o Could, que entram depois do MVP.
 
 ## 5. Validação pelo proprietário
 

@@ -2,6 +2,8 @@
 
 Entrega E8 (3/1/2027). Corresponde às secções 1.5 (calendarização) e 3.4 do relatório.
 
+Revisão de 2/1/2027, depois da revisão de João Mouta: no D3 o T3 passa para antes da US08; o D2 fica com 13 pontos (a US02 passou a 1 ponto); acrescentada a nota sobre os feriados (Sexta-feira Santa no fim do D4).
+
 Este documento mostra como o Product Backlog ordenado (documento 24) se transforma em sprints, desde o fim do planeamento até à substituição da BUK, e detalha o Sprint Backlog do primeiro sprint de desenvolvimento. O desenvolvimento não faz parte desta unidade curricular: os dois elementos fazem estágio no 2.º semestre e pretendem desenvolver o MVP para o proprietário em paralelo. Por isso, as datas são indicativas e dependem da disponibilidade real, medida no primeiro sprint.
 
 ## 1. Pressupostos
@@ -17,7 +19,7 @@ Este documento mostra como o Product Backlog ordenado (documento 24) se transfor
 | --- | --- | --- | --- |
 | Planeamento (Sprints 1 e 2 da UC) | Setembro de 2026 a 3/1/2027 | Documentos 1 a 28 | Relatório final (E8) |
 | Preparação | Janeiro de 2027 | Revisão das estimativas, contratação do servidor e dos fornecedores (validação pelo proprietário feita a 29/12/2026) | Product Backlog pronto para o primeiro sprint |
-| Desenvolvimento do MVP (D1 a D7) | 1/2/2027 a 7/5/2027 | Todos os itens Must e as tarefas técnicas (86 pontos) | Versão 1.0 em teste |
+| Desenvolvimento do MVP (D1 a D7) | 1/2/2027 a 7/5/2027 | Todos os itens Must e as tarefas técnicas (85 pontos) | Versão 1.0 em teste |
 | Piloto (P) | 10/5/2027 a 21/5/2027 | A nova aplicação funciona ao lado da BUK: os barbeiros usam a agenda nova e um grupo de clientes marca pela página nova | Defeitos corrigidos; decisão do proprietário de mudar |
 | Transição | Fim de maio de 2027 | Os clientes passam a receber a ligação nova; a BUK é desativada depois de terminarem as marcações já feitas nela | BUK substituída; começa a medição das metas |
 | Melhorias (D8 e D9) | 24/5/2027 a 18/6/2027 | Itens Should e o Could (28 pontos) | Versão 1.1 |
@@ -28,8 +30,8 @@ Este documento mostra como o Product Backlog ordenado (documento 24) se transfor
 | Sprint | Datas | Objetivo do sprint | Itens | Pontos |
 | --- | --- | --- | --- | --- |
 | D1 | 01/02 a 12/02/2027 | Ambiente pronto: servidor na UE, esquema da base de dados e testes automáticos | T1, T4, T2 | 13 |
-| D2 | 15/02 a 26/02/2027 | Contas, configuração base e marcação online sem conta | US28, US18, US16, US17, US01, US02, US03 | 14 |
-| D3 | 01/03 a 12/03/2027 | Marcação segura, ligação pessoal, confirmação e agenda | US04, US05, US08, T3, US12 | 13 |
+| D2 | 15/02 a 26/02/2027 | Contas, configuração base e marcação online sem conta | US28, US18, US16, US17, US01, US02, US03 | 13 |
+| D3 | 01/03 a 12/03/2027 | Marcação segura, ligação pessoal, confirmação e agenda | US04, US05, T3, US08, US12 | 13 |
 | D4 | 15/03 a 26/03/2027 | Registo pelos barbeiros, estados e reagendamento pelo cliente | US13, US14, US06, US20 | 11 |
 | D5 | 29/03 a 09/04/2027 | Lembretes configuráveis e editor das mensagens | US10, US09a | 13 |
 | D6 | 12/04 a 23/04/2027 | Contagem de SMS e página com a identidade da barbearia | US09b, US19a, US19b | 11 |
@@ -37,7 +39,9 @@ Este documento mostra como o Product Backlog ordenado (documento 24) se transfor
 | Piloto | 10/05 a 21/05/2027 | Piloto com a BUK em paralelo | — | — |
 | D8 | 24/05 a 04/06/2027 | Should: canais, limites, atrasos, histórico e indicadores extra | US11, US07, US15, US24, US22, US23 | 14 |
 | D9 | 07/06 a 18/06/2027 | Apagamento com histórico, calendário do cliente e lista de espera | US25, US29, US27 | 14 |
-| **Total** | | | | **114** |
+| **Total** | | | | **113** |
+
+Feriados dentro dos sprints: a Sexta-feira Santa (26/3/2027) é o último dia do D4, por isso a Sprint Review e a Retrospective do D4 passam para quinta-feira, 25/3; o Corpo de Deus (27/5) cai no D8 e o Dia de Portugal (10/6) no D9. As datas dos sprints não mudam; a capacidade desses sprints é confirmada na Sprint Planning.
 
 A ordem dentro de cada sprint segue o documento 24. A US20 (textos da página) e a US26 (pedidos de apagamento) foram puxadas para sprints com espaço livre, porque não dependem de outras histórias; o resto mantém a ordem do Product Backlog. Se a velocidade real for mais baixa, os últimos itens Must passam para o sprint seguinte e o piloto atrasa na mesma medida; os Should nunca passam à frente de um Must.
 

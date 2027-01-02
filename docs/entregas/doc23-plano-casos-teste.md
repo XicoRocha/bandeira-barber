@@ -2,6 +2,8 @@
 
 Entrega E7 (20/12/2026). Corresponde à secção 4.4 do relatório.
 
+Revisão de 29/12/2026 e 2/1/2027: acrescentados os casos CT50 a CT53 (RF31, RF02, RF17 e RF32, parecer da E7 e validação do proprietário), revistos o CT14, o CT19 e o CT36, e alargado o CT41 ao limite por endereço (revisão de João Mouta).
+
 Este documento define como o MVP vai ser verificado: o que se testa, em que níveis, com que dados e em que condições se dá uma funcionalidade por aceite. Os casos de teste partem dos critérios de aceitação das User Stories (documento 16) e dos requisitos (documentos 17 e 18). Há pelo menos um caso por requisito funcional (RF01 a RF32) e um caso ou uma lista de verificação por requisito não funcional (RNF01 a RNF19).
 
 Nesta fase de planeamento os casos não são executados. São executados no desenvolvimento, em cada sprint, e são condição da Definition of Done das User Stories (documento 20, ponto 3.4). A coluna «v0» indica o que se espera do protótipo pré-existente, segundo a comparação do documento 22: serve para saber à partida que casos vão falhar.
@@ -32,9 +34,11 @@ As ferramentas de teste dependem das tecnologias escolhidas no documento 21.
 | Serviços | Corte (30 min, 16 €), Corte e barba (45 min, 20 €), Barba (20 min, 10 €) |
 | Dia de teste | Terça-feira, 12/01/2027 |
 | Limite para cancelar ou reagendar online | 2 horas |
-| Lembretes | Véspera às 20:00 e 1 hora antes |
+| Lembretes | Véspera às 20:00 e 1 hora antes (só nos testes) |
 | Limite de atraso | 20 minutos |
 | Meta de ocupação | 80 % |
+
+Os dois lembretes existem só na configuração de teste, para verificar o RF12 com mais de um lembrete. Na produção, com o cenário B escolhido pelo proprietário a 29/12/2026, há só o lembrete da véspera, por SMS (documento 21, secção 3.3).
 
 ## 3. Critérios de entrada e de saída
 
@@ -156,7 +160,7 @@ Dados da semana de teste (11 a 17/01/2027, sem folgas nem bloqueios): minutos di
 | --- | --- | --- | --- | --- |
 | CT39 | RNF05 | M | **Dado** um pedido direto a uma página ou ação da área de gestão sem sessão, e outro com a sessão de B1 a alterar as definições ou a agenda de B2, **então** os dois são recusados pelo servidor. | Todos recusados |
 | CT40 | RNF07 | M | Pedir a página por HTTP e inspecionar a tabela de contas na base de dados de teste. | Redireciona para HTTPS; palavras-passe só em hash |
-| CT41 | RNF08 | M | **Dadas** três marcações do mesmo telemóvel na mesma hora, **quando** é pedida a quarta, **então** é recusada. | Quarta recusada |
+| CT41 | RNF08 | M | **Dadas** três marcações do mesmo telemóvel na mesma hora, **quando** é pedida a quarta, **então** é recusada. **Dadas** três marcações feitas na mesma hora a partir do mesmo endereço IP, com telemóveis diferentes, **quando** é pedida a quarta, **então** também é recusada. | Quarta recusada nos dois casos |
 | CT42 | RNF10 | M | **Dado** que o fornecedor de teste devolve um erro, **quando** sai uma confirmação, **então** a falha fica registada e visível ao proprietário, e a marcação mantém-se. | Falha registada |
 | CT43 | RNF11 | M | **Com** a data do sistema a 26/03/2027 (antes da mudança para a hora de verão, a 28/03), **quando** o cliente pede as horas de terça-feira, 30/03/2027, **então** a primeira hora é 09:30, e o lembrete da véspera de uma marcação nesse dia sai na segunda, 29/03, às 20:00. | Horas certas nos dois casos |
 | CT44 | RNF12 | M | Marcar, cancelar e ver a agenda no Safari (iOS) e no Chrome (Android) atuais, com 360 px de largura. | Tudo funciona, sem deslocamento horizontal |
@@ -198,7 +202,3 @@ Cada execução fica registada numa tabela com a data, quem executou, o resultad
 | Caso | Data | Executado por | Resultado | Defeito |
 | --- | --- | --- | --- | --- |
 | — | — | — | — | — |
-
-## Referência a acrescentar ao relatório
-
-- Bangor, A., Kortum, P. T. e Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. *International Journal of Human–Computer Interaction*, 24(6), 574–594. https://doi.org/10.1080/10447310802205776

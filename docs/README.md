@@ -31,7 +31,7 @@ O relatório de cada entrega fica em [`relatorio/`](relatorio/).
 | 24 | Estimativas e priorização | E8 | 3 jan 2027 | 3.4 | [`entregas/doc24-estimativas-priorizacao.md`](entregas/doc24-estimativas-priorizacao.md) |
 | 25 | Registo de riscos v2 | E8 | 3 jan 2027 | 3.5 | [`entregas/doc25-registo-riscos.md`](entregas/doc25-registo-riscos.md) |
 | 26 | Matriz de rastreabilidade | E8 | 3 jan 2027 | 2.9 | [`entregas/doc26-matriz-rastreabilidade.md`](entregas/doc26-matriz-rastreabilidade.md) |
-| 27 | Roadmap e Sprint Backlog | E8 | 3 jan 2027 | 5 | [`entregas/doc27-roadmap-sprint-backlog.md`](entregas/doc27-roadmap-sprint-backlog.md) |
+| 27 | Roadmap e Sprint Backlog | E8 | 3 jan 2027 | 1.5 e 3.4 | [`entregas/doc27-roadmap-sprint-backlog.md`](entregas/doc27-roadmap-sprint-backlog.md) |
 | 28 | Documento de Planeamento consolidado | E8 | 3 jan 2027 | Todo o relatório | `relatorio/` |
 
 \* A entrega E5 (prazo inicial: 6 de dezembro de 2026) foi entregue com a E6, a 13 de dezembro, por acordo com o orientador. O relatório das duas entregas é `relatorio/E5E6-especificacao.pdf`. O relatório da E7 é `relatorio/E7-analise-desenho.pdf`.
